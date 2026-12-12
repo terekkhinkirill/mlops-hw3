@@ -27,5 +27,9 @@ If evidence is incomplete, no release claim is made.
 - [x] Versioned and scoped retrieval, durable memory, confirmation protocol.
 - [x] Streaming agent, bounded retries, budgets, cancellation and traces.
 - [x] Offline tests and twelve additional cases.
-- [ ] Real-provider evaluation, repeated trials, load 1/4/8 and manual review.
-- [ ] Report, export traces, rollback demonstration and repository handoff.
+- [x] Real-provider evaluation, repeated trials, load 1/4/8 and manual review (historical v1).
+- [x] Report, export traces, rollback demonstration and repository handoff.
+
+Post-review v1.1 has separate offline, live-regression and load evidence; it has
+not undergone another complete A/B quality comparison. See reports/REVIEW.md and
+the requirement-by-requirement reports/CHECKLIST.md.

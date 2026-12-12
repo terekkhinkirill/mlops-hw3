@@ -1,0 +1,72 @@
+name: nimbusdesk-hw3
+x-runtime: &runtime
+  build: .
+  env_file: .env
+  environment: &environment
+    DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD}@postgres:5432/nimbus
+    DOMAIN_URL: http://domain:8081
+    OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    ARTIFACT_DIR: /workspace/artifacts
+  volumes:
+    - ./artifacts:/workspace/artifacts
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg17
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  domain:
+    <<: *runtime
+    command: ["uvicorn", "nimbus.domain:app", "--host", "0.0.0.0", "--port", "8081"]
+
+  app:
+    <<: *runtime
+    ports:
+      - "127.0.0.1:${APP_PORT:-8083}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      domain:
+        condition: service_started
+      jaeger:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.64.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    user: "0:0"
+    volumes:
+      - jaeger_data:/badger
+    ports:
+      - "127.0.0.1:16686:16686"
+
+volumes:
+  postgres_data:
+  jaeger_data:

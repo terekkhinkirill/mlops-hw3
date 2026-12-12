@@ -12,6 +12,9 @@ import httpx
 from evaluate import read_events, wait_health
 from runtime import ROOT, base_url, headers, load_env
 
+sys.path.insert(0,str(ROOT))
+from nimbus.config import configuration
+
 
 def main():
     load_env()
@@ -102,11 +105,11 @@ def main():
                 after = client.get(f"/sessions/{preserved_session}", headers=identity).json()
                 assert before == after
                 actual = send("switch-" + config, "Привет", session_id=preserved_session)
-                assert actual["config"] == config + "-v1"
+                assert actual["config"] == configuration(config)["version"]
                 rollback.append({"configuration": actual["config"], "history_preserved": True, "request_id": actual["request_id"]})
                 before = client.get(f"/sessions/{preserved_session}", headers=identity).json()
         finally:
-            if client.get("/health").json()["configuration"] != "baseline-v1":
+            if client.get("/health").json()["configuration"] != configuration("baseline")["version"]:
                 subprocess.run([sys.executable, "tools/manage.py", "use", "--config", "baseline"], cwd=ROOT, check=True)
                 wait_health(client)
         output["rollback"] = rollback

@@ -1,7 +1,7 @@
 import hmac
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from fastapi import Header, HTTPException
 
@@ -15,7 +15,7 @@ class Identity:
     user_id: str
     tenant_id: str
     role: str
-    token: str
+    token: str = field(repr=False)
     namespace: str = "production"
 
 

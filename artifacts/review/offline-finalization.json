@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_memory_forgetting.py",
+    "tests/test_agent_api.py"
+  ],
+  "returncode": 0,
+  "stdout": ".............................                                            [100%]\n29 passed in 8.31s\n",
+  "stderr": "",
+  "duration_seconds": 8.61666883295402,
+  "reason": "Targeted finalization-timeout and shared-admission regression after independent reviewer feedback."
+}

@@ -2,7 +2,7 @@ import asyncio
 import json
 import os
 import time
-from contextlib import asynccontextmanager
+from contextlib import aclosing, asynccontextmanager
 from uuid import UUID, uuid4
 
 import anyio
@@ -16,11 +16,13 @@ from nimbus.agent import Agent
 from nimbus.auth import Identity, identity, verify_admin
 from nimbus.config import configuration, digest
 from nimbus.contracts import Confirm, MemoryWrite, Message, Search
-from nimbus.db import open_pool
+from nimbus.db import memory_lock_key, open_pool
 from nimbus.provider import Ollama
 from nimbus.retrieval import Embeddings, clone_index, delete_memory, memories, rebuild_memories, save_memory, seed_documents, search
 from nimbus.tools import BudgetExceeded, ToolError, Tools
 from nimbus.tracing import Trace, setup_tracing
+
+FINALIZE_TIMEOUT_SECONDS = 5
 
 
 async def recover_interrupted_requests(pool):
@@ -59,6 +61,104 @@ def select_config(request, name=None, admin=None):
     if name not in request.app.state.configs:
         raise HTTPException(400, "Unknown agent configuration")
     return request.app.state.configs[name], name
+
+
+class RequestResources:
+    """One bounded admission and one lock connection, including streaming cleanup."""
+
+    def __init__(self, request):
+        self.pool = request.app.state.pool
+        self.parallel = request.app.state.parallel
+        self.admitted = False
+        self.conn = None
+        self.session_key = None
+        self.memory_key = None
+        self.request_id = None
+        self.released = False
+
+    async def admit(self):
+        try:
+            await asyncio.wait_for(self.parallel.acquire(), timeout=0.01)
+        except TimeoutError:
+            raise HTTPException(429, "Application concurrency limit reached", headers={"Retry-After": "1"})
+        self.admitted = True
+
+    async def lock(self, session_id, actor=None):
+        self.conn = await self.pool.acquire(timeout=5)
+        key = str(session_id)
+        locked = await self.conn.fetchval("SELECT pg_try_advisory_lock(hashtextextended($1,0))", key)
+        if not locked:
+            raise HTTPException(409, "Another request in this session is running")
+        self.session_key = key
+        if actor is not None:
+            key = memory_lock_key(actor.namespace, actor.user_id)
+            await self.conn.execute("SELECT pg_advisory_lock_shared(hashtextextended($1,0))", key)
+            self.memory_key = key
+
+    async def release(self):
+        if self.released:
+            return
+        self.released = True
+        conn, self.conn = self.conn, None
+        with anyio.CancelScope(shield=True):
+            try:
+                if conn is not None:
+                    try:
+                        async with asyncio.timeout(5):
+                            if self.request_id is not None:
+                                await conn.execute("UPDATE agent.requests SET state='cancelled',finished_at=now() WHERE id=$1 AND state='running'", self.request_id)
+                            if self.session_key is not None:
+                                await conn.execute("SELECT pg_advisory_unlock(hashtextextended($1,0))", self.session_key)
+                            if self.memory_key is not None:
+                                await conn.execute("SELECT pg_advisory_unlock_shared(hashtextextended($1,0))", self.memory_key)
+                    except BaseException:
+                        # Closing a broken/cancelled connection also releases any
+                        # advisory lock acquired just before cancellation arrived.
+                        conn.terminate()
+                    finally:
+                        try:
+                            async with asyncio.timeout(5):
+                                await self.pool.release(conn)
+                        except BaseException:
+                            conn.terminate()
+            finally:
+                if self.admitted:
+                    self.admitted = False
+                    self.parallel.release()
+
+
+class ManagedStreamingResponse(StreamingResponse):
+    def __init__(self, *args, release_resources, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.release_resources = release_resources
+
+    async def __call__(self, scope, receive, send):
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            # ASGI sends can fail before entry or while the generator is paused
+            # at a yield. Close upstream streams before giving their capacity back.
+            with anyio.CancelScope(shield=True):
+                try:
+                    close = getattr(self.body_iterator, "aclose", None)
+                    if close is not None:
+                        async with asyncio.timeout(FINALIZE_TIMEOUT_SECONDS):
+                            await close()
+                finally:
+                    await self.release_resources()
+
+
+@asynccontextmanager
+async def admitted(request):
+    resources = RequestResources(request)
+    await resources.admit()
+    try:
+        async with asyncio.timeout(configuration()["request_timeout_seconds"]):
+            yield resources
+    except TimeoutError as exc:
+        raise HTTPException(504, "Operation deadline exhausted") from exc
+    finally:
+        await resources.release()
 
 
 async def own_session(pool, actor, session_id):
@@ -119,58 +219,42 @@ async def session(session_id: UUID, request: Request, actor: Identity = Depends(
 async def message(session_id: UUID, body: Message, request: Request, actor: Identity = Depends(identity), x_agent_config: str = Header(default=""), x_admin_token: str = Header(default="")):
     accepted_at = time.perf_counter()
     pool = request.app.state.pool
-    await own_session(pool, actor, session_id)
     config, name = select_config(request, x_agent_config, x_admin_token)
-    hashed = digest({"session_id": str(session_id), "text": body.text, "config_hash": config["config_hash"]})
-    previous = await pool.fetchrow("SELECT * FROM agent.requests WHERE namespace=$1 AND owner=$2 AND idempotency_key=$3", actor.namespace, actor.user_id, body.idempotency_key)
-    if previous:
-        if previous["content_hash"] != hashed:
-            raise HTTPException(409, "Idempotency key reused for different content/configuration")
-        if previous["state"] != "completed":
-            raise HTTPException(409, "Request already exists with state " + previous["state"])
-        async def replay():
-            yield sse({"event": "request", "request_id": str(previous["id"]), "replayed": True})
-            yield sse({"event": "delta", "text": previous["answer"]})
-            yield sse({"event": "done", "state": "completed", "replayed": True})
-        return StreamingResponse(replay(), media_type="text/event-stream")
-    try:
-        await asyncio.wait_for(request.app.state.parallel.acquire(), timeout=0.01)
-    except TimeoutError:
-        raise HTTPException(429, "Application concurrency limit reached", headers={"Retry-After": "1"})
-    conn = await pool.acquire()
-    locked = await conn.fetchval("SELECT pg_try_advisory_lock(hashtextextended($1,0))", str(session_id))
-    if not locked:
-        await pool.release(conn)
-        request.app.state.parallel.release()
-        raise HTTPException(409, "Another request in this session is running")
+    deadline = accepted_at + config["request_timeout_seconds"]
+    resources = RequestResources(request)
+    await resources.admit()
     request_id = uuid4()
     try:
-        async with conn.transaction():
-            await conn.execute("INSERT INTO agent.requests(id,namespace,owner,session_id,idempotency_key,content_hash,user_text,state,config) VALUES($1,$2,$3,$4,$5,$6,$7,'running',$8)", request_id, actor.namespace, actor.user_id, session_id, body.idempotency_key, hashed, body.text, config)
-            await conn.execute("INSERT INTO agent.messages(session_id,request_id,role,content) VALUES($1,$2,'user',$3)", session_id, request_id, body.text)
-            # Conservative confirmation policy: every new text turn invalidates pending proposals.
-            await conn.execute("UPDATE agent.proposals SET state='superseded' WHERE namespace=$1 AND owner=$2 AND session_id=$3 AND state='pending'", actor.namespace, actor.user_id, session_id)
+        async with asyncio.timeout(max(0, deadline - time.perf_counter())):
+            await own_session(pool, actor, session_id)
+            hashed = digest({"session_id": str(session_id), "text": body.text, "config_hash": config["config_hash"]})
+            previous = await pool.fetchrow("SELECT * FROM agent.requests WHERE namespace=$1 AND owner=$2 AND idempotency_key=$3", actor.namespace, actor.user_id, body.idempotency_key)
+            if previous:
+                if previous["content_hash"] != hashed:
+                    raise HTTPException(409, "Idempotency key reused for different content/configuration")
+                if previous["state"] != "completed":
+                    raise HTTPException(409, "Request already exists with state " + previous["state"])
+                async def replay():
+                    yield sse({"event": "request", "request_id": str(previous["id"]), "replayed": True})
+                    yield sse({"event": "delta", "text": previous["answer"]})
+                    yield sse({"event": "done", "state": "completed", "replayed": True})
+                await resources.release()
+                return StreamingResponse(replay(), media_type="text/event-stream")
+            await resources.lock(session_id, actor)
+            resources.request_id = request_id
+            async with resources.conn.transaction():
+                await resources.conn.execute("INSERT INTO agent.requests(id,namespace,owner,session_id,idempotency_key,content_hash,user_text,state,config) VALUES($1,$2,$3,$4,$5,$6,$7,'running',$8)", request_id, actor.namespace, actor.user_id, session_id, body.idempotency_key, hashed, body.text, config)
+                await resources.conn.execute("INSERT INTO agent.messages(session_id,request_id,role,content) VALUES($1,$2,'user',$3)", session_id, request_id, body.text)
+                # Conservative confirmation policy: every new text turn invalidates pending proposals.
+                await resources.conn.execute("UPDATE agent.proposals SET state='superseded' WHERE namespace=$1 AND owner=$2 AND session_id=$3 AND state='pending'", actor.namespace, actor.user_id, session_id)
     except BaseException as exc:
-        await conn.execute("SELECT pg_advisory_unlock(hashtextextended($1,0))", str(session_id))
-        await pool.release(conn)
-        request.app.state.parallel.release()
+        await resources.release()
         if isinstance(exc, asyncpg.UniqueViolationError):
             raise HTTPException(409, "Idempotency key already exists") from exc
+        if isinstance(exc, TimeoutError):
+            raise HTTPException(504, "Operation deadline exhausted") from exc
         raise
-    released = False
-
-    async def release():
-        nonlocal released
-        if released:
-            return
-        released = True
-        with anyio.CancelScope(shield=True):
-            try:
-                await conn.execute("UPDATE agent.requests SET state='cancelled',finished_at=now() WHERE id=$1 AND state='running'", request_id)
-                await conn.execute("SELECT pg_advisory_unlock(hashtextextended($1,0))", str(session_id))
-            finally:
-                await pool.release(conn)
-                request.app.state.parallel.release()
+    release = resources.release
 
     async def generate():
         trace = Trace(request_id, config)
@@ -183,13 +267,14 @@ async def message(session_id: UUID, body: Message, request: Request, actor: Iden
                 yield sse({"event": "request", "request_id": str(request_id), "state": state, "config": config["version"]})
                 agent = Agent(pool, request.app.state.http, request.app.state.embeddings, request.app.state.providers[name], config)
                 with trace.step("stream", {"protocol": "SSE", "partial_retry": False}) as streaming:
-                    async with asyncio.timeout(config["request_timeout_seconds"]):
-                        async for event in agent.run(record, actor, trace, metrics):
-                            if event["event"] == "delta":
-                                if metrics["ttft_ms"] is None and event["text"]:
-                                    metrics["ttft_ms"] = (time.perf_counter() - accepted_at) * 1000
-                                answer += event["text"]
-                            yield sse(event)
+                    async with asyncio.timeout(max(0, deadline - time.perf_counter())):
+                        async with aclosing(agent.run(record, actor, trace, metrics)) as events:
+                            async for event in events:
+                                if event["event"] == "delta":
+                                    if metrics["ttft_ms"] is None and event["text"].strip():
+                                        metrics["ttft_ms"] = (time.perf_counter() - accepted_at) * 1000
+                                    answer += event["text"]
+                                yield sse(event)
                     streaming["output"] = {"characters_sent": len(answer), "ttft_ms": metrics["ttft_ms"]}
                 state = "completed"
         except (asyncio.CancelledError, GeneratorExit):
@@ -205,17 +290,29 @@ async def message(session_id: UUID, body: Message, request: Request, actor: Iden
         finally:
             metrics["duration_ms"] = (time.perf_counter() - accepted_at) * 1000
             with anyio.CancelScope(shield=True):
-                with trace.step("commit", {"state": state, "assistant_history_written": state == "completed"}):
-                    async with pool.acquire() as db, db.transaction():
-                        if state == "completed":
-                            await db.execute("INSERT INTO agent.messages(session_id,request_id,role,content) VALUES($1,$2,'assistant',$3)", session_id, request_id, answer)
-                        await db.execute("UPDATE agent.requests SET state=$2,answer=$3,metrics=$4,finished_at=now() WHERE id=$1", request_id, state, answer, metrics)
-                snapshot = trace.export()
-                await pool.execute("UPDATE agent.requests SET trace=$2 WHERE id=$1", request_id, snapshot)
-                await release()
+                try:
+                    async with asyncio.timeout(FINALIZE_TIMEOUT_SECONDS):
+                        with trace.step("commit", {"state": state, "assistant_history_written": state == "completed"}):
+                            async with pool.acquire() as db, db.transaction():
+                                if state == "completed":
+                                    await db.execute("INSERT INTO agent.messages(session_id,request_id,role,content) VALUES($1,$2,'assistant',$3)", session_id, request_id, answer)
+                                await db.execute("UPDATE agent.requests SET state=$2,answer=$3,metrics=$4,finished_at=now() WHERE id=$1", request_id, state, answer, metrics)
+                        snapshot = await asyncio.to_thread(trace.export)
+                        await pool.execute("UPDATE agent.requests SET trace=$2 WHERE id=$1", request_id, snapshot)
+                except BaseException:
+                    # A failed commit must not leave a permanently running row.
+                    # Preserve a completed row if only trace export failed later.
+                    try:
+                        async with asyncio.timeout(FINALIZE_TIMEOUT_SECONDS):
+                            await resources.conn.execute("UPDATE agent.requests SET state='failed',finished_at=now() WHERE id=$1 AND state='running'", request_id)
+                    except BaseException:
+                        pass  # DB outage: connection cleanup still must run.
+                    raise
+                finally:
+                    await release()
         yield sse({"event": "done", "request_id": str(request_id), "state": state, "metrics": metrics})
 
-    return StreamingResponse(generate(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}, background=BackgroundTask(release))
+    return ManagedStreamingResponse(generate(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}, background=BackgroundTask(release), release_resources=release)
 
 
 @app.get("/requests/{request_id}")
@@ -230,17 +327,20 @@ async def get_request(request_id: UUID, request: Request, actor: Identity = Depe
 async def put_memory(memory_key: str, body: MemoryWrite, request: Request, actor: Identity = Depends(identity)):
     if memory_key != body.memory_key:
         raise HTTPException(400, "Memory key mismatch")
-    return await save_memory(request.app.state.pool, request.app.state.embeddings, actor, memory_key, body.value)
+    async with admitted(request):
+        return await save_memory(request.app.state.pool, request.app.state.embeddings, actor, memory_key, body.value)
 
 
 @app.delete("/memories/{memory_key}")
 async def remove_memory(memory_key: str, request: Request, actor: Identity = Depends(identity)):
-    return await delete_memory(request.app.state.pool, actor, memory_key)
+    async with admitted(request):
+        return await delete_memory(request.app.state.pool, actor, memory_key)
 
 
 @app.get("/memories")
 async def find_memories(request: Request, query: str = "сохранённые предпочтения пользователя", actor: Identity = Depends(identity)):
-    return await memories(request.app.state.pool, request.app.state.embeddings, actor, query)
+    async with admitted(request):
+        return await memories(request.app.state.pool, request.app.state.embeddings, actor, query)
 
 
 @app.get("/sessions/{session_id}/proposals")
@@ -253,27 +353,23 @@ async def proposals(session_id: UUID, request: Request, actor: Identity = Depend
 @app.post("/proposals/{proposal_id}/confirm")
 async def confirm(proposal_id: UUID, body: Confirm, request: Request, actor: Identity = Depends(identity)):
     pool = request.app.state.pool
-    proposal = await pool.fetchrow("SELECT * FROM agent.proposals WHERE id=$1 AND namespace=$2 AND owner=$3", proposal_id, actor.namespace, actor.user_id)
-    if not proposal:
-        raise HTTPException(404, "Proposal not found or inaccessible")
     config = configuration()
     request_id = uuid4()
     trace = Trace(request_id, config)
-    tools = Tools(pool, request.app.state.http, request.app.state.embeddings, actor, proposal["session_id"], config, trace, time.perf_counter() + config["request_timeout_seconds"])
-    connection = await pool.acquire()
-    locked = await connection.fetchval("SELECT pg_try_advisory_lock(hashtextextended($1,0))", str(proposal["session_id"]))
-    if not locked:
-        await pool.release(connection)
-        raise HTTPException(409, "Session is busy")
-    try:
-        with trace.step("confirmation", {"user": actor.user_id, "proposal_id": str(proposal_id), "payload_hash": body.payload_hash}):
-            result = await tools.execute("create_ticket", {"proposal_id": str(proposal_id)}, confirmed=True, idempotency_key=body.idempotency_key, payload_hash=body.payload_hash)
-    except ToolError as exc:
-        raise HTTPException(exc.status_code or 502, str(exc))
-    finally:
-        await connection.execute("SELECT pg_advisory_unlock(hashtextextended($1,0))", str(proposal["session_id"]))
-        await pool.release(connection)
-        trace.export()
+    deadline = time.perf_counter() + config["request_timeout_seconds"]
+    async with admitted(request) as resources:
+        proposal = await pool.fetchrow("SELECT * FROM agent.proposals WHERE id=$1 AND namespace=$2 AND owner=$3", proposal_id, actor.namespace, actor.user_id)
+        if not proposal:
+            raise HTTPException(404, "Proposal not found or inaccessible")
+        await resources.lock(proposal["session_id"])
+        tools = Tools(pool, request.app.state.http, request.app.state.embeddings, actor, proposal["session_id"], config, trace, deadline)
+        try:
+            with trace.step("confirmation", {"user": actor.user_id, "proposal_id": str(proposal_id), "payload_hash": body.payload_hash}):
+                result = await tools.execute("create_ticket", {"proposal_id": str(proposal_id)}, confirmed=True, idempotency_key=body.idempotency_key, payload_hash=body.payload_hash)
+        except ToolError as exc:
+            raise HTTPException(exc.status_code or 502, str(exc))
+        finally:
+            await asyncio.to_thread(trace.export)
     return result
 
 
@@ -312,7 +408,8 @@ async def rebuild(namespace: str, request: Request, x_admin_token: str = Header(
     verify_admin(x_admin_token)
     if namespace != "production" and not namespace.startswith("test-"):
         raise HTTPException(400, "Invalid namespace")
-    return await rebuild_memories(request.app.state.pool, request.app.state.embeddings, namespace)
+    async with admitted(request):
+        return await rebuild_memories(request.app.state.pool, request.app.state.embeddings, namespace)
 
 
 @app.get("/admin/namespaces/{namespace}/audit")
@@ -350,4 +447,5 @@ async def update_document(namespace: str, request: Request, x_admin_token: str =
 
 @app.post("/knowledge/search")
 async def search_preview(body: Search, request: Request, actor: Identity = Depends(identity)):
-    return await search(request.app.state.pool, request.app.state.embeddings, actor, body.query, configuration())
+    async with admitted(request):
+        return await search(request.app.state.pool, request.app.state.embeddings, actor, body.query, configuration())

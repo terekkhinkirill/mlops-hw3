@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_memory_forgetting.py",
+    "tests/test_agent_api.py"
+  ],
+  "returncode": 0,
+  "stdout": "................................                                         [100%]\n32 passed in 9.24s\n",
+  "stderr": "",
+  "duration_seconds": 9.52866849990096,
+  "reason": "Final API lifecycle verification, including ASGI header-send failure before generator entry."
+}

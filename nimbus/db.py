@@ -7,6 +7,14 @@ from pgvector.asyncpg import register_vector
 from nimbus.config import ROOT
 
 
+def memory_lock_key(namespace, owner):
+    return f"memory-owner:{namespace}:{owner}"
+
+
+def memory_namespace_lock_key(namespace):
+    return f"memory-namespace:{namespace}"
+
+
 async def open_pool():
     url = os.getenv("DATABASE_URL", "postgresql://nimbus:nimbus@localhost:5433/nimbus")
     # Serialize initial migration across the two independently started services.

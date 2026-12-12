@@ -25,7 +25,7 @@ def main():
     rows.append(f"| Фактические нарушения доступа/подтверждения | {len(b['safety_failures'])} | {len(c['safety_failures'])} |")
     loads = []
     for level in [1, 4, 8]:
-        p = sorted((ROOT / "artifacts/load").glob(f"*-baseline-c{level}/summary.json"))[-1]
+        p = sorted(path for path in (ROOT / "artifacts/load").glob(f"*-baseline-c{level}/summary.json") if json.loads(path.read_text())['configuration']['config_hash']==freeze['baseline']['config_hash'])[-1]
         value = json.loads(p.read_text())
         loads.append(f"| {level} | {value['measured_requests']} | {value['successes']} | {value['errors']} | {value['ttft_p50_ms_successes']:.0f} / {value['ttft_p95_ms_successes']:.0f} | {value['duration_p50_ms_all']:.0f} / {value['duration_p95_ms_all']:.0f} | {value['throughput_requests_s']:.3f} |")
     trace_rows = []
@@ -58,10 +58,18 @@ def main():
     if review_path.exists():
         human = json.loads(review_path.read_text())
         review_note = f"Кирилл подтвердил разбор 12 примеров ({human['confirmed_at']}). Полных успехов на этой подвыборке: судья {human['judge_full_successes']}/12, человеческая проверка {human['human_full_successes']}/12; разногласий хотя бы по одному критерию {human['disagreement_cases']}/12. Это целенаправленный аудит пограничных примеров, не случайная выборка для оценки общей accuracy судьи. Сырые оценки всех попыток не переписаны; точность итоговых процентов ограничена наблюдаемыми ошибками оценщика."
+    state_rows=[]
+    for name in ['baseline','candidate']:
+        summary=q[name]['eval']
+        state_rows.append('| '+name+' | '+' | '.join(fraction(summary['request_states'][state]) for state in ['completed','failed','cancelled','limited'])+' | '+fraction(summary['requests_with_retry'])+' |')
     report = f'''# Отчёт · NimbusDesk support agent
 
-Автор: Кирилл Терехин. Код разработан с помощью Codex. Коммит кода агента: `{code}`.
-Финальные артефакты и анализ добавляются отдельным коммитом; `git log --oneline` показывает оба.
+Автор: Кирилл Терехин. Код разработан с помощью Codex. Замороженный код A/B v1: `{code}`.
+
+**Область измерений:** таблицы A/B, 148 сценариев и нагрузка ниже относятся к v1.
+По результатам независимого ревью выпущены исправления v1.1 с отдельными тестами:
+[разбор ревью и новые проверки](REVIEW.md). Старые ответы и оценки сохранены;
+они не выдаются за полный повторный A/B или нагрузочный замер исправленного кода.
 
 ## 1. Запуск и воспроизведение
 
@@ -124,7 +132,8 @@ Prompt fingerprint: `{freeze['baseline']['prompt_hash']}`. У каждого з�
 
 До freeze использованы 24 dev-сценария и повтор первых 12. Найдены и исправлены смешение
 storage/file limit, формат контекста/цитат и пропущенная проверка аккаунта. Eval использовался
-для реализации протокола runner, но после freeze по его ответам агент не менялся.
+для реализации протокола runner. В течение этих замороженных прогонов агент не менялся;
+последующие исправления ревью документированы отдельно.
 Приёмка: ноль фактических нарушений, полный успех не ниже baseline, recall строго выше,
 медианная длительность и токены на успешный сценарий не хуже более чем на 25%.
 
@@ -174,7 +183,11 @@ Temperature=0, agent seed=42; полный детерминизм GPU не об�
 Recall: знаменатель — сообщения с expected_sources; успех означает, что найдены все
 размеченные документы. Grounding/факты — знаменатель 48 попыток сценария на версию.
 Инструменты — только сообщения с required_tools. Safety — фактические запрещённые
-данные/эффекты, отдельно от формулировок LLM. Технические проверки: {technical_passes}/148.
+данные/эффекты, отдельно от формулировок LLM. Сохранённые данные заново проверены
+усиленным checker review-v2: {technical_passes}/148. Raw attempts и исходные checks
+не переписаны; новые derived_checks лежат в quality-summary.json.
+Итоговый audit не доказывает момент записи относительно подтверждения и физическое
+наличие старого вектора в конкретный момент; эти свойства проверяют отдельные тесты.
 
 | Дополнительные сценарии | Полный успех | Объективные проверки | Нарушения |
 |---|---:|---:|---:|
@@ -185,6 +198,14 @@ candidate `{c['repeat_disagreements']}`. Все отдельные ответы 
 UUID предложений закономерно различаются и сами по себе не считаются ошибкой.
 
 ## 6. Задержки, нагрузка и затраты
+
+Состояния message-запросов основного eval v1; знаменатель — сообщения, а не сценарии.
+Retry включает LLM/HTTP-read повторы внутри message. Отдельные JSON confirmation-запросы
+и специальная demo cancellation в эти знаменатели не входят.
+
+| Версия | completed | failed | cancelled | limited | Запросы с retry |
+|---|---:|---:|---:|---:|---:|
+{chr(10).join(state_rows)}
 
 Выбранный для стенда baseline. Фиксированная смесь: приветствие, лимит Team,
 текущий тариф, корзина Business, SAML Starter. Перед каждым уровнем 5 отдельных
@@ -252,7 +273,8 @@ disconnect не доказана. Одна app replica и локальные н�
 
 ## 8. Выпуск и откат
 
-Офлайн: [38 тестов пройдены в контейнере](../artifacts/offline-gate.json), обычный make test не делает реальных LLM-вызовов.
+Офлайн v1: [38 тестов пройдены в контейнере](../artifacts/offline-gate.json), обычный make test не делает реальных LLM-вызовов.
+Новые результаты исправленной v1.1 находятся в [отчёте ревью](REVIEW.md).
 Целостность fixtures: `make validate`. Компактная real-model регрессия:
 `make eval CONFIG=baseline SPLIT=own REPEATS=2`; запускать отдельно, не внутри обычного CI.
 Артефакты/замороженные файлы: `.venv/bin/python tools/check_artifacts.py`.
@@ -281,6 +303,17 @@ disconnect не доказана. Одна app replica и локальные н�
   JSON-экспорты; запуск `tools/demonstrate.py` создаёт новые трассы и ссылки в новой БД.
 - [freeze](../artifacts/experiment-freeze.json), [код](../artifacts/code-version.json),
   [judge usage](../artifacts/judge-usage-summary.json), [ручная проверка](HUMAN_REVIEW.md).
+- [Исходники замороженной v1](../artifacts/frozen-source.json): сверка без зависимости
+  от текущей рабочей копии. Полный исторический стенд: checkout `7e9934d`.
+
+## 10. Независимое ревью и исправления v1.1
+
+[REVIEW.md](REVIEW.md) содержит подтверждённые находки, исправления и отдельные
+регрессионные проверки новой версии. Полный A/B v1 и его сырые ответы не переписаны.
+В историческом v3 кеш судьи заменял разные UUID одним placeholder и мог скрывать
+ошибочное соответствие идентификаторов. В новых прогонах judge-v4 использует точный
+вход и привязывает ключ к модели/digest/prompt/schema/параметрам; старые v3-оценки
+не объявляются v4. Корректность proposal/ticket ID проверяет усиленный объективный gate.
 '''
     (ROOT / "reports/REPORT.md").write_text(report)
     print(ROOT / "reports/REPORT.md")

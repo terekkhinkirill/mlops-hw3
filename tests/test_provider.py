@@ -79,3 +79,26 @@ async def test_truncated_output_is_not_a_completed_answer():
     async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=final))) as client:
         with pytest.raises(BudgetExceeded):
             _ = [item async for item in Ollama(client, config).stream([], [], Trace("test", config), time.perf_counter() + 10, "test-provider")]
+
+
+async def test_whitespace_is_not_a_provider_first_text_measurement():
+    body = json.dumps({"message": {"content": " \n"}, "done": False}) + "\n" + json.dumps({"done": True, "prompt_eval_count": 2, "eval_count": 1}) + "\n"
+    config = configuration()
+    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=body))) as client:
+        values = [item async for item in Ollama(client, config).stream([], [], Trace("test", config), time.perf_counter() + 10, "test-provider")]
+    assert values[-1]["provider_ttft_ms"] is None
+
+
+async def test_queue_trace_failure_does_not_leak_provider_capacity():
+    from contextlib import contextmanager
+    class BrokenTrace:
+        @contextmanager
+        def step(self, *args):
+            yield {}
+            raise OSError("Trace failure after capacity acquisition")
+    config = configuration()
+    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: pytest.fail("No inference expected"))) as client:
+        provider = Ollama(client, config)
+        with pytest.raises(OSError):
+            _ = [item async for item in provider.stream([], [], BrokenTrace(), time.perf_counter()+10, "test-provider")]
+        assert provider.semaphore._value == config["max_parallel_llm"]

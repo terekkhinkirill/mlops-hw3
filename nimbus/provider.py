@@ -30,9 +30,11 @@ class Ollama:
         if len(canonical(payload).encode()) > self.config["max_input_bytes_per_call"]:
             raise BudgetExceeded("Input byte budget exhausted before inference")
         url = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/") + "/api/chat"
-        with trace.step("llm.queue", {"parallel_limit": self.config["max_parallel_llm"]}):
-            await self.semaphore.acquire()
+        acquired = False
         try:
+            with trace.step("llm.queue", {"parallel_limit": self.config["max_parallel_llm"]}):
+                await self.semaphore.acquire()
+                acquired = True
             for attempt in range(self.config["max_retries"] + 1):
                 emitted = False
                 wait = 0.2 * 2 ** attempt
@@ -61,7 +63,7 @@ class Ollama:
                                     yield {"kind": "tools", "calls": message["tool_calls"]}
                                 if message.get("content"):
                                     emitted = True
-                                    if first_text is None:
+                                    if first_text is None and message["content"].strip():
                                         first_text = (time.perf_counter() - started) * 1000
                                     yield {"kind": "text", "text": message["content"]}
                                 if chunk.get("done"):
@@ -91,4 +93,5 @@ class Ollama:
                     with trace.step("llm.retry", {"attempt": attempt + 1, "http_status": code, "wait_seconds": wait}):
                         await asyncio.sleep(wait)
         finally:
-            self.semaphore.release()
+            if acquired:
+                self.semaphore.release()

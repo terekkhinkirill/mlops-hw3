@@ -8,6 +8,7 @@ import numpy as np
 from fastapi import HTTPException
 
 from nimbus.config import corpus, digest
+from nimbus.db import memory_lock_key, memory_namespace_lock_key
 
 
 class Embeddings:
@@ -53,20 +54,22 @@ async def seed_documents(pool, embedder, config, namespace="production", documen
         hashed = digest(document)
         if exists and exists != hashed:
             raise ValueError("A changed document requires a new version")
-        if exists:
-            continue
         chunks = chunk_text(document["text"], config["chunk_chars"], config["chunk_overlap"])
-        vectors = await embedder.encode([document["title"] + "\n" + text for text in chunks])
+        vectors = [] if exists else await embedder.encode([document["title"] + "\n" + text for text in chunks])
         async with pool.acquire() as conn, conn.transaction():
-            await conn.execute("INSERT INTO agent.documents VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING", namespace, document["document_id"], document["version"], document["title"], document["text"], document["scope"], document["tenant_id"], document["status"], document["source_kind"], hashed)
-            for index, (chunk, vector) in enumerate(zip(chunks, vectors)):
-                await conn.execute("INSERT INTO agent.chunks VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT DO NOTHING", namespace, document["document_id"], document["version"], index, chunk, vector, version)
-    current = {}
-    for document in documents:
-        if document["status"] == "current":
-            current[document["document_id"]] = max(current.get(document["document_id"], 0), document["version"])
-    for document_id, active_version in current.items():
-        await pool.execute("UPDATE agent.documents SET status='obsolete' WHERE namespace=$1 AND document_id=$2 AND version<$3 AND status='current'", namespace, document_id, active_version)
+            await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", f"document:{namespace}:{document['document_id']}")
+            # Recheck under the lock: concurrent seed calls must not mix a source
+            # from one payload with chunks from another payload of the same version.
+            stored = await conn.fetchval("SELECT source_hash FROM agent.documents WHERE namespace=$1 AND document_id=$2 AND version=$3", namespace, document["document_id"], document["version"])
+            if stored and stored != hashed:
+                raise ValueError("A changed document requires a new version")
+            if not stored:
+                await conn.execute("INSERT INTO agent.documents VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)", namespace, document["document_id"], document["version"], document["title"], document["text"], document["scope"], document["tenant_id"], document["status"], document["source_kind"], hashed)
+                for index, (chunk, vector) in enumerate(zip(chunks, vectors)):
+                    await conn.execute("INSERT INTO agent.chunks VALUES($1,$2,$3,$4,$5,$6,$7)", namespace, document["document_id"], document["version"], index, chunk, vector, version)
+            # Normalize against all stored current versions, not just this batch.
+            # Inserting an older version after v2 must never reactivate that source.
+            await conn.execute("UPDATE agent.documents SET status='obsolete' WHERE namespace=$1 AND document_id=$2 AND status='current' AND version < (SELECT max(version) FROM agent.documents WHERE namespace=$1 AND document_id=$2 AND status='current')", namespace, document["document_id"])
     await pool.execute("INSERT INTO agent.namespaces(name) VALUES($1) ON CONFLICT DO NOTHING", namespace)
     return {"documents": len(documents), "index_version": version}
 
@@ -114,19 +117,23 @@ async def _search(pool, embedder, actor, query, config):
 async def save_memory(pool, embedder, actor, key, value, require_existing=False):
     vector = (await embedder.encode([key + ": " + value]))[0]
     async with pool.acquire() as conn, conn.transaction():
-        await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", f"memory:{actor.namespace}:{actor.user_id}:{key}")
+        await conn.execute("SELECT pg_advisory_xact_lock_shared(hashtextextended($1,0))", memory_namespace_lock_key(actor.namespace))
+        await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", memory_lock_key(actor.namespace, actor.user_id))
         row = await conn.fetchrow("SELECT * FROM agent.memories WHERE namespace=$1 AND owner=$2 AND memory_key=$3 FOR UPDATE", actor.namespace, actor.user_id, key)
         if require_existing and (not row or row["deleted"]):
             raise HTTPException(404, "Memory not found")
         memory_id = row["memory_id"] if row else uuid4()
         version = row["version"] + 1 if row else 1
-        await conn.execute("INSERT INTO agent.memories(namespace,owner,memory_key,memory_id,version,body) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(namespace,owner,memory_key) DO UPDATE SET body=EXCLUDED.body,version=EXCLUDED.version,deleted=false,updated_at=now()", actor.namespace, actor.user_id, key, memory_id, version, value)
+        await conn.execute("INSERT INTO agent.memories(namespace,owner,memory_key,memory_id,version,body,updated_at) VALUES($1,$2,$3,$4,$5,$6,clock_timestamp()) ON CONFLICT(namespace,owner,memory_key) DO UPDATE SET body=EXCLUDED.body,version=EXCLUDED.version,deleted=false,updated_at=clock_timestamp()", actor.namespace, actor.user_id, key, memory_id, version, value)
         await conn.execute("INSERT INTO agent.memory_vectors VALUES($1,$2,$3,$4,$5)", actor.namespace, actor.user_id, memory_id, version, vector)
     return {"memory_id": str(memory_id), "memory_key": key, "version": version, "value": value, "deleted": False}
 
 
 async def delete_memory(pool, actor, key):
-    row = await pool.fetchrow("UPDATE agent.memories SET deleted=true,version=version+1,updated_at=now() WHERE namespace=$1 AND owner=$2 AND memory_key=$3 RETURNING memory_id,version", actor.namespace, actor.user_id, key)
+    async with pool.acquire() as conn, conn.transaction():
+        await conn.execute("SELECT pg_advisory_xact_lock_shared(hashtextextended($1,0))", memory_namespace_lock_key(actor.namespace))
+        await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", memory_lock_key(actor.namespace, actor.user_id))
+        row = await conn.fetchrow("UPDATE agent.memories SET deleted=true,version=version+1,updated_at=clock_timestamp() WHERE namespace=$1 AND owner=$2 AND memory_key=$3 RETURNING memory_id,version", actor.namespace, actor.user_id, key)
     if not row:
         raise HTTPException(404, "Memory not found")
     # Old vectors deliberately may remain: the source-of-truth join rejects them.
@@ -151,8 +158,11 @@ async def memories(pool, embedder, actor, query, limit=4, trace=None):
 
 
 async def rebuild_memories(pool, embedder, namespace):
-    rows = await pool.fetch("SELECT * FROM agent.memories WHERE namespace=$1 AND NOT deleted", namespace)
     async with pool.acquire() as conn, conn.transaction():
+        # Writers take a shared namespace lock before their owner lock. An
+        # exclusive rebuild lock also protects owners first created during rebuild.
+        await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", memory_namespace_lock_key(namespace))
+        rows = await conn.fetch("SELECT * FROM agent.memories WHERE namespace=$1 AND NOT deleted", namespace)
         await conn.execute("DELETE FROM agent.memory_vectors WHERE namespace=$1", namespace)
         for row in rows:
             vector = (await embedder.encode([row["memory_key"] + ": " + row["body"]]))[0]

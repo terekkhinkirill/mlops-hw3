@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_memory_forgetting.py",
+    "tests/test_agent_api.py"
+  ],
+  "returncode": 0,
+  "stdout": ".................................                                        [100%]\n33 passed in 9.49s\n",
+  "stderr": "",
+  "duration_seconds": 9.786400125012733,
+  "reason": "API streaming closure verification, including body-send error and strongly retained scripted upstream."
+}

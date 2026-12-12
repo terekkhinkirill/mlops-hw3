@@ -1,13 +1,16 @@
 """Rebuild the final report solely from already saved measurements."""
 import subprocess
 import sys
+import json
 
 from runtime import ROOT
+from judge import judgment_directory
 
 paths=[]
+freeze=json.loads((ROOT/'artifacts/experiment-freeze.json').read_text())
 for config in ['baseline','candidate']:
     for split,count in [('eval',48),('own',24),('extra',2)]:
-        candidates=sorted((ROOT/'artifacts/eval').glob(f'*-{config}-{split}'))
+        candidates=sorted(path for path in (ROOT/'artifacts/eval').glob(f'*-{config}-{split}') if json.loads((path/'manifest.json').read_text())['config']['config_hash']==freeze[config]['config_hash'])
         if not candidates:
             raise SystemExit('Missing measurement run: '+config+' '+split)
         directory=candidates[-1]
@@ -17,7 +20,7 @@ for config in ['baseline','candidate']:
         paths.append(str(directory))
 for command in [
     ['tools/recheck_citations.py'],
-    ['tools/summarize.py',*paths],
+    ['tools/summarize.py','--judgment-name','judgments',*paths],
     ['tools/prepare_review.py'],
     ['tools/render_report.py'],
     ['tools/check_artifacts.py'],

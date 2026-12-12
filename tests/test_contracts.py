@@ -61,3 +61,9 @@ def test_trace_redacts_real_credentials(monkeypatch):
     result = safe({"authorization": "Bearer private-test-token-123456", "message": "value private-test-token-123456", "input_tokens": 30})
     assert "private-test-token-123456" not in str(result)
     assert result["input_tokens"] == 30
+
+
+def test_identity_diagnostics_hide_access_token():
+    actor = Identity("alice", "aurora", "user", "do-not-print-access-token")
+    assert "do-not-print-access-token" not in repr(actor)
+    assert actor.token == "do-not-print-access-token"

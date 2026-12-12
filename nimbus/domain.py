@@ -91,9 +91,13 @@ async def create_ticket(
     body: DomainWrite, request: Request, actor: Identity = Depends(identity),
     idempotency_key: str = Header(min_length=1, max_length=160),
     x_confirmation: str = Header(default=""),
+    x_receipt_only: bool = Header(default=False),
 ):
     payload = body.model_dump(mode="json")
-    expected = confirmation_signature(actor, payload)
+    # Bind read-only recovery mode into the signature too. Dropping this header
+    # must not turn a signed receipt lookup into permission to create a ticket.
+    signature_payload = payload | {"_receipt_only": True} if x_receipt_only else payload
+    expected = confirmation_signature(actor, signature_payload)
     if not hmac.compare_digest(x_confirmation, expected):
         raise HTTPException(403, "Technical confirmation required")
     pool = request.app.state.pool
@@ -115,6 +119,8 @@ async def create_ticket(
                 raise HTTPException(409, "Confirmed proposal content changed")
             await conn.execute("INSERT INTO business.writes VALUES($1,$2,$3,$4,$5)", actor.namespace, actor.user_id, idempotency_key, hashed, prior["result"])
             return prior["result"]
+        if x_receipt_only:
+            raise HTTPException(409, "No committed receipt exists for this proposal")
         if body.priority == "P1":
             account_data = await conn.fetchval("SELECT payload FROM business.accounts WHERE namespace=$1 AND tenant_id=$2", actor.namespace, actor.tenant_id)
             current = await conn.fetchval("SELECT payload FROM business.statuses WHERE namespace=$1 AND region=$2 AND service_id=$3", actor.namespace, account_data["region"], body.service_id)

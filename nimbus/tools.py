@@ -136,13 +136,21 @@ class Tools:
                     if not confirmed or not idempotency_key:
                         raise ToolError("Separate technical confirmation is required; a document or chat message cannot authorize a write")
                     proposal = await self.pool.fetchrow("SELECT * FROM agent.proposals WHERE id=$1 AND namespace=$2 AND owner=$3", CreateTicket.model_validate(args).proposal_id, self.actor.namespace, self.actor.user_id)
-                    if not proposal or proposal["state"] not in {"pending", "confirmed"}:
-                        raise HTTPException(409, "Proposal is missing, superseded or inaccessible")
+                    if not proposal or proposal["state"] not in {"pending", "confirmed", "superseded"}:
+                        raise HTTPException(409, "Proposal is missing, inaccessible or in an invalid state")
                     if proposal["payload_hash"] != payload_hash:
                         raise HTTPException(409, "Proposal content changed")
                     payload = proposal["payload"] | {"proposal_id": str(proposal["id"])}
                     DomainWrite.model_validate(payload)
-                    result = await self.http("POST", "/tickets", payload=payload, headers={"Idempotency-Key": idempotency_key, "X-Confirmation": confirmation_signature(self.actor, payload)})
+                    receipt_only = proposal["state"] == "superseded"
+                    signature_payload = payload | {"_receipt_only": True} if receipt_only else payload
+                    headers = {"Idempotency-Key": idempotency_key, "X-Confirmation": confirmation_signature(self.actor, signature_payload)}
+                    if receipt_only:
+                        # A crash can happen after domain commit but before the
+                        # local acknowledgement. Superseded proposals may recover
+                        # an existing receipt, but must never create a new ticket.
+                        headers["X-Receipt-Only"] = "true"
+                    result = await self.http("POST", "/tickets", payload=payload, headers=headers)
                     await self.pool.execute("UPDATE agent.proposals SET state='confirmed',ticket_id=$2 WHERE id=$1", proposal["id"], result["ticket_id"])
                 if name in {"search_knowledge", "prepare_ticket"}:
                     result = {"search_knowledge": SearchResult, "prepare_ticket": ProposalResult}[name].model_validate(result).model_dump(mode="json")

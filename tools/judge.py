@@ -1,4 +1,4 @@
-"""Reasoning judge v3; cache only identical normalized evidence, keep every attempt."""
+"""Reasoning judge v4; exact evidence and versioned cache, keep every attempt."""
 import argparse
 import asyncio
 import hashlib
@@ -18,9 +18,18 @@ SCHEMA = {'type':'object','properties':{'reason':{'type':'string','minLength':80
 
 
 def normalized(text):
-    text = re.sub(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b', '<UUID>', text, flags=re.I)
-    text = re.sub(r'\b[0-9a-f]{64}\b', '<HASH>', text, flags=re.I)
-    return re.sub(r'\bT[0-9A-F]{12}\b', '<CREATED_TICKET>', text)
+    # Keep referential integrity: a made-up UUID must not alias a real proposal.
+    return text
+
+
+def cache_key(content, method):
+    payload=json.dumps({'evidence':content,'method':method},ensure_ascii=False,sort_keys=True)
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def judgment_directory(directory):
+    current=directory/'judgments-v4'
+    return current if current.exists() else directory/'judgments'
 
 
 def judge_input(result):
@@ -61,17 +70,33 @@ def citation_checks(result):
 async def main_async(args):
     prompt=(ROOT/'prompts/judge-v3.txt').read_text()
     groups=defaultdict(list)
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+',args.output_name):
+        raise ValueError('Output name must be a directory basename')
     async with httpx.AsyncClient(base_url='http://127.0.0.1:11434',timeout=240) as client:
         models=(await client.get('/api/tags')).json()
+        model_digest=next((m.get('digest') for m in models.get('models',[]) if m['name'] in {args.model,args.model+':latest'}),None)
+        if not model_digest:
+            raise RuntimeError('Selected judge model is not installed')
+        method={'version':'judge-v4','model':args.model,'digest':model_digest,'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),'schema':SCHEMA,'think':True,'temperature':0,'seed':73,'num_ctx':16384,'num_predict':3000}
         for directory in args.directories:
-            output=directory/'judgments';output.mkdir(exist_ok=True)
-            manifest={'version':'judge-v3','model':args.model,'models':models,'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),'schema':SCHEMA,'think':True,'temperature':0,'seed':73,'num_ctx':16384,'num_predict':3000,'concurrency':2,'cache_policy':'Exact normalized input only: ephemeral UUIDs/hashes/new ticket IDs replaced; source facts/answers/roles remain. Cached attempts have no extra usage.','citation_checks':'Invalid/missing versioned citations deterministically set grounded=false; raw_model_verdict retained.','started_at':datetime.now(timezone.utc).isoformat(),'calibration':'artifacts/judge-calibration-v3.json; two dev controls','limitation':'Same model family; requires 12 human checks. v1 judgments retained as rejected.'}
-            (output/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+            output=directory/args.output_name;output.mkdir(exist_ok=True)
+            manifest={**method,'models':models,'concurrency':2,'cache_policy':'Exact evidence including all IDs; key binds model digest, prompt, schema and generation settings. Cached attempts have no extra usage.','citation_checks':'Invalid/missing versioned citations deterministically set grounded=false; raw_model_verdict retained.','started_at':datetime.now(timezone.utc).isoformat(),'calibration':'artifacts/judge-calibration-v3.json; rubric unchanged, cache corrected after review','limitation':'Same model family; human review required. Historical v3 is retained separately.'}
+            manifest_path=output/'manifest.json'
+            if manifest_path.exists():
+                previous=json.loads(manifest_path.read_text())
+                if any(previous.get(k)!=v for k,v in method.items()):
+                    raise ValueError('Judge method changed; choose a fresh --output-name')
+            else:
+                manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
             for path in sorted(directory.glob('*-r*.json')):
                 result=json.loads(path.read_text());target=output/path.name
                 if 'scenario' not in result:
                     target.write_text(json.dumps({'error':'Runner failed; no semantic score'}));continue
-                content=judge_input(result);key=hashlib.sha256(content.encode()).hexdigest()
+                content=judge_input(result);key=cache_key(content,method)
+                if target.exists():
+                    previous=json.loads(target.read_text())
+                    if previous.get('input_sha256')!=key or previous.get('source_sha256')!=hashlib.sha256(path.read_bytes()).hexdigest():
+                        raise ValueError('Cached judgment does not match input/method: '+str(target))
                 groups[key].append((path,target,result,content))
         semaphore=asyncio.Semaphore(2)
         async def one(key,items):
@@ -109,4 +134,4 @@ async def main_async(args):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('directories',type=Path,nargs='+');parser.add_argument('--model',default='qwen3:8b');asyncio.run(main_async(parser.parse_args()))
+    parser=argparse.ArgumentParser();parser.add_argument('directories',type=Path,nargs='+');parser.add_argument('--model',default='qwen3:8b');parser.add_argument('--output-name',default='judgments-v4');asyncio.run(main_async(parser.parse_args()))

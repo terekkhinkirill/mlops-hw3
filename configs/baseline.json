@@ -1,5 +1,5 @@
 {
-  "version": "baseline-v1",
+  "version": "baseline-v1.1",
   "model": "qwen3:8b",
   "embedding_model": "bge-m3",
   "embedding_dimensions": 1024,

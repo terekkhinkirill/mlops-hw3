@@ -1,5 +1,5 @@
 {
   "extends": "baseline",
-  "version": "candidate-v1",
+  "version": "candidate-v1.1",
   "retrieval": "hybrid"
 }

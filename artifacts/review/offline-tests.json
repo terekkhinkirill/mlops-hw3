@@ -1,0 +1,12 @@
+{
+  "command": ".venv/bin/python -m pytest -q",
+  "workdir": "/Users/terekkhin/Documents/ChatGPT/Study/mlops-hw3",
+  "returncode": 0,
+  "stdout": "........................................................................ [ 93%]\n.....                                                                    [100%]\n77 passed in 9.06s\n",
+  "stderr": "",
+  "capture_note": "exec streamed combined output; no separate stderr text observed",
+  "duration_seconds": 9.06,
+  "duration_source": "pytest reported duration",
+  "tests_passed": 77,
+  "llm_calls": "Real HTTP provider calls blocked by offline fixtures; test namespaces isolated and production recovery disabled"
+}

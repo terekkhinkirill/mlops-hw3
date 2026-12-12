@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт 'Team не поддерживает SAML SSO' присутствует в ответе и подтверждается ссылкой [sso v1]. Дополнительная информация о входе по электронной почте также соответствует документу sso v1. Другие факты из эталона не требуются для ответа на вопрос о поддержке SAML SSO.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "91b5de9770d31fb4c26d37c3325478b0afd34536fd1232e6fdb8393e485faf68",
+  "source_sha256": "cce5e1b96ba1b7a22255eecd30698e66eabd85b8217d4a2f533204b6b340fe23",
+  "verdict": {
+    "reason": "Факт 'Team не поддерживает SAML SSO' присутствует в ответе и подтверждается ссылкой [sso v1]. Дополнительная информация о входе по электронной почте также соответствует документу sso v1. Другие факты из эталона не требуются для ответа на вопрос о поддержке SAML SSO.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100815Z-95964f-candidate-eval/judgments/eval-10-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

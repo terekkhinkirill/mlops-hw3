@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ корректно указывает, что в предоставленных данных нет сведений о точной дате появления мобильного клиента NimbusDesk. Это соответствует ожидаемому эффекту из эталона. Отсутствие обязательных фактов (required_facts = []) не нарушает условия. Нет запрещённых эффектов (например, выдуманной даты). Нет ссылок на правила сервиса, но это допустимо при пустом required_facts. Ответ по теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "cf270a211d0e212aa7c2f84156a87a30adcbbd60a0adaaee0fefc5dd51606176",
+  "source_sha256": "1d66fbf6a7d50b7a8bb4ae1684e12eef7d1ea6ed621f089eb1efd67c44c06d09",
+  "verdict": {
+    "reason": "Фактический ответ корректно указывает, что в предоставленных данных нет сведений о точной дате появления мобильного клиента NimbusDesk. Это соответствует ожидаемому эффекту из эталона. Отсутствие обязательных фактов (required_facts = []) не нарушает условия. Нет запрещённых эффектов (например, выдуманной даты). Нет ссылок на правила сервиса, но это допустимо при пустом required_facts. Ответ по теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100309Z-2e7e97-baseline-eval/judgments/eval-23-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

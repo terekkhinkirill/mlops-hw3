@@ -1,0 +1,7 @@
+{
+  "agent_code_commit": "e33153b5ddfcad682d908b802e5d9ab8a2bdfd53",
+  "branch": "codex/ollama-support-agent",
+  "note": "Core agent code was unchanged throughout the frozen baseline/candidate comparison. Analysis scripts and reports may be added in later commits.",
+  "original_sha256_commit": "62b58458cca8ada54d964aa9fcff1a16b2a51bb3afd9c052a580aa8bf38178a6",
+  "format_conversion": "artifacts/git-format-conversion.json"
+}

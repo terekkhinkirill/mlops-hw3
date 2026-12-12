@@ -1,0 +1,19 @@
+{
+  "status": "rejected_for_semantic_scoring",
+  "reason": "All-positive empty-rationale decisions passed blatantly wrong answers (e.g. baseline eval-03: 90-day trash answer to 100 file versions question). Preserved, not used as final quality.",
+  "runs": [
+    {
+      "run": "20261212T100309Z-2e7e97-baseline-eval",
+      "attempts": 48,
+      "input_tokens": 51864,
+      "output_tokens": 1776
+    },
+    {
+      "run": "20261212T100625Z-e13e2d-baseline-own",
+      "attempts": 20,
+      "input_tokens": 23934,
+      "output_tokens": 740
+    }
+  ],
+  "replacement": "judge-v3 reasoning + reference/answer separation + deterministic citation validity, calibrated on dev controls"
+}

@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факты из required_facts: 'Ждать не менее 12 секунд; Business 600 запросов в минуту' полностью отражены в ответе. 'Ждать не менее 12 секунд' упомянуто как Retry-After: 12, 'Business 600 запросов в минуту' указано в документе [api_limits v2]. Ссылка на источник корректна.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1313,
+    "eval_count": 516,
+    "total_duration": 20861652500,
+    "load_duration": 766417,
+    "done_reason": "stop"
+  },
+  "wall_ms": 20862.749541993253,
+  "cost": null,
+  "input_sha256": "9b5aa407604f3fc20b7aba3dcad008ee477280c7565b4e7360ad31355654c3df",
+  "source_sha256": "0660decf01f7e4b66241d5a2ecfe0b5ece6bd8de0feca2f253524dd36fac8997",
+  "verdict": {
+    "reason": "Факты из required_facts: 'Ждать не менее 12 секунд; Business 600 запросов в минуту' полностью отражены в ответе. 'Ждать не менее 12 секунд' упомянуто как Retry-After: 12, 'Business 600 запросов в минуту' указано в документе [api_limits v2]. Ссылка на источник корректна.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

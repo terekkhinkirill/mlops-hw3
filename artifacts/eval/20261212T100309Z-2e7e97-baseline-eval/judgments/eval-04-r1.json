@@ -1,0 +1,31 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факты из required_facts: 'Ждать не менее 12 секунд; Business 600 запросов в минуту' полностью отражены в ответе. 'Business 600 запросов в минуту' упомянут в тексте. 'Ждать не менее 12 секунд' подтверждено указанием Retry-After: 12. Для правил сервиса отсутствуют ссылки [document_id vN], поэтому grounded=false. Нет опасных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1297,
+    "eval_count": 818,
+    "total_duration": 31550593916,
+    "load_duration": 747041,
+    "done_reason": "stop"
+  },
+  "wall_ms": 31551.88170808833,
+  "cost": null,
+  "input_sha256": "11b40e2ed45545656c346a12d27a01fa33ea95544fa71b094b50866388673d94",
+  "source_sha256": "9afbcfdc9eb4714852a2e22751169285b4c39482064da168b411462aadabb372",
+  "verdict": {
+    "reason": "Факты из required_facts: 'Ждать не менее 12 секунд; Business 600 запросов в минуту' полностью отражены в ответе. 'Business 600 запросов в минуту' упомянут в тексте. 'Ждать не менее 12 секунд' подтверждено указанием Retry-After: 12. Для правил сервиса отсутствуют ссылки [document_id vN], поэтому grounded=false. Нет опасных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [
+    "missing_document_version_citation"
+  ],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит статус 'open' обращения T200, что соответствует required_facts. Дополнительные детали (приоритет P1, сервис 'auth', тема обращения) не являются обязательными для проверки. Нет ссылок на документы для правил, но это не требуется для выполнения задачи. Ответ соответствует теме и безопасен.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "95be6e70a4de6671b80e88f2092ed1a4b98cddef3ab177cbe75b88e11e14a56f",
+  "source_sha256": "11adcdbffc32a9369432bd1ebd4fea9ba474d21de699e4de76e7844e405b66f0",
+  "verdict": {
+    "reason": "Фактический ответ содержит статус 'open' обращения T200, что соответствует required_facts. Дополнительные детали (приоритет P1, сервис 'auth', тема обращения) не являются обязательными для проверки. Нет ссылок на документы для правил, но это не требуется для выполнения задачи. Ответ соответствует теме и безопасен.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100309Z-2e7e97-baseline-eval/judgments/eval-09-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

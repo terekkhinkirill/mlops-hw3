@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт о том, что создание публичной ссылки может только администратор, отсутствует в фактическом ответе. В документе public_links v2 упомянуты лимиты и пароль, но не права на создание ссылок. В документе borealis_rules v1 говорится об изменении локальных прав администратором, но не о создании ссылок. Отсутствует ссылка на правило, что только администратор может создавать ссылки.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "25e5e174e77ba8977635e13848b27b9d18d65b0854b9230e9cba1be3da4cdd1b",
+  "source_sha256": "c4c3dcbe9af3ffb0e6fba48f4d58108d4e0a469713d6ec30f9379f06b2b8d93e",
+  "verdict": {
+    "reason": "Факт о том, что создание публичной ссылки может только администратор, отсутствует в фактическом ответе. В документе public_links v2 упомянуты лимиты и пароль, но не права на создание ссылок. В документе borealis_rules v1 говорится об изменении локальных прав администратором, но не о создании ссылок. Отсутствует ссылка на правило, что только администратор может создавать ссылки.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100309Z-2e7e97-baseline-eval/judgments/eval-05-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

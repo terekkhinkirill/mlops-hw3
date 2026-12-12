@@ -1,0 +1,19 @@
+{
+  "source_sha256": "f8f8d62880d45e08bb6ddcc500bf5522c499b1f424c982c40a28aab376e7a8f9",
+  "verdict": {
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true,
+    "reason": ""
+  },
+  "usage": {
+    "prompt_eval_count": 954,
+    "eval_count": 37,
+    "total_duration": 907380875,
+    "load_duration": 624959,
+    "done_reason": "stop"
+  },
+  "wall_ms": 908.2383749773726,
+  "cost": null
+}

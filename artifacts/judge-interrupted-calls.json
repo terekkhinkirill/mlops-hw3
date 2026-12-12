@@ -1,0 +1,13 @@
+{
+  "incomplete_calls": [
+    {
+      "stage": "rejected judge-v1 interrupted on purpose",
+      "known_usage": null
+    },
+    {
+      "stage": "initial judge-v3 task cancelled after cache-path writer failure",
+      "known_usage": null
+    }
+  ],
+  "note": "Final response usage was not obtained; these are not counted as zero-token calls. Completed calls and calibration calls are recorded separately."
+}

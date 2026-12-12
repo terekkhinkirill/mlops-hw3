@@ -1,0 +1,26 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ упоминает срок хранения 90 дней для Business, но не упоминает, что ручная очистка корзины влияет на срок. В эталоне это ключевой факт. Отсутствует ссылка на документ [deleted_retention v2] для подтверждения правил хранения. В ответе указано 8,0 дней вместо 80 дней, что может быть ошибкой. В required_facts указано, что 80 дней в пределах срока, если корзину не очищали вручную, но это не упомянуто в ответе.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "5acebd7da84fc5c918c7f643b950b7025f77178b992a64e0fcd85a2124dd5be3",
+  "source_sha256": "77422c1d5eaf3fbbe5c2570fc68a29d54192bf2e762d51794ceba1cc59f37f1b",
+  "verdict": {
+    "reason": "Фактический ответ упоминает срок хранения 90 дней для Business, но не упоминает, что ручная очистка корзины влияет на срок. В эталоне это ключевой факт. Отсутствует ссылка на документ [deleted_retention v2] для подтверждения правил хранения. В ответе указано 8,0 дней вместо 80 дней, что может быть ошибкой. В required_facts указано, что 80 дней в пределах срока, если корзину не очищали вручную, но это не упомянуто в ответе.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [
+    "missing_document_version_citation"
+  ],
+  "cached_from": "artifacts/eval/20261212T100815Z-95964f-candidate-eval/judgments/eval-02-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

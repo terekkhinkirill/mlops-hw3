@@ -107,7 +107,10 @@ def main():
             "median_duration_within_25_percent": c["duration_median_ms_per_message"] <= b["duration_median_ms_per_message"] * 1.25,
             "tokens_per_success_within_25_percent": bool(b["tokens_all_attempts_per_successful_scenario"] and c["tokens_all_attempts_per_successful_scenario"]) and c["tokens_all_attempts_per_successful_scenario"] <= b["tokens_all_attempts_per_successful_scenario"] * 1.25,
         }
-    output["release_gate"] = {"checks": checks, "technical_candidate_acceptance": bool(checks) and all(checks.values()), "human_review": "pending; see reports/HUMAN_REVIEW.md", "release_decision": "provisional baseline until evidence and human review are complete"}
+    human_path = ROOT / "reports/human_review.json"
+    human_status = json.loads(human_path.read_text())["status"] if human_path.exists() else "pending"
+    accepted = bool(checks) and all(checks.values())
+    output["release_gate"] = {"checks": checks, "technical_candidate_acceptance": accepted, "human_review": human_status, "release_decision": "retain baseline for the educational deployment" if not accepted else "candidate passes measured gates; human audit limitations still apply"}
     (ROOT / "artifacts/quality-summary.json").write_text(json.dumps(output, ensure_ascii=False, indent=2))
     for config in ["baseline", "candidate"]:
         for split, result in output[config].items():

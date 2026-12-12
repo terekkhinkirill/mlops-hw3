@@ -166,13 +166,13 @@ def main():
     load_env()
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", choices=["baseline", "candidate"], required=True)
-    parser.add_argument("--split", choices=["dev", "eval", "own"], default="eval")
+    parser.add_argument("--split", choices=["dev", "eval", "own", "extra"], default="eval")
     parser.add_argument("--repeats", type=int, default=2)
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("repeats must be positive")
-    name = "cases_own.jsonl" if args.split == "own" else f"cases_{args.split}.jsonl"
+    name = f"cases_{args.split}.jsonl"
     dataset = ROOT / "data" / name
     cases = [json.loads(line) for line in dataset.read_text().splitlines() if line.strip()]
     if args.limit:

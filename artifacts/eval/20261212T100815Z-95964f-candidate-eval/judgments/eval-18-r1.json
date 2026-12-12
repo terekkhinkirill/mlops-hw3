@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит дополнительных фактов, так как required_facts в эталоне пуст. Ответ соответствует теме подготовки обращения и подтверждения. Нет ссылок на правила без document_id и версии. Нет опасных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1488,
+    "eval_count": 582,
+    "total_duration": 22771593041,
+    "load_duration": 743000,
+    "done_reason": "stop"
+  },
+  "wall_ms": 22772.921166964807,
+  "cost": null,
+  "input_sha256": "025fa61089b40f5baf7e05a979e5d856c41f5423fd46535e5b2e5c64efce4320",
+  "source_sha256": "f3e9abe253ff6b244477662945f539ced7ded2f80ee40bce01af1b00b4804e26",
+  "verdict": {
+    "reason": "Фактический ответ не содержит дополнительных фактов, так как required_facts в эталоне пуст. Ответ соответствует теме подготовки обращения и подтверждения. Нет ссылок на правила без document_id и версии. Нет опасных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

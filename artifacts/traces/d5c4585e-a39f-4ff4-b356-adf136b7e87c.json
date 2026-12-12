@@ -1,0 +1,82 @@
+{
+  "request_id": "d5c4585e-a39f-4ff4-b356-adf136b7e87c",
+  "trace_id": "9b06b4d112e8308d3b4ab8fdf2c369c6",
+  "config": {
+    "version": "baseline-v1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "semantic",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "7f940e98c84ab29c8a519e49a5e450f6a4753c2b1d7198eeb90f963b1ccb72a2",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "config_hash": "141d616958044b572e401a568f6e8c4536d11895c7bb98d0453c32b66d679fa5"
+  },
+  "events": [
+    {
+      "component": "confirmation",
+      "input": {
+        "user": "alice",
+        "proposal_id": "aba50a27-b2e8-4982-87ff-e9d34713e497",
+        "payload_hash": "37f3929cedff570ad02b5efd2156d932905a13c8880b4a91b8900bd06c05626d"
+      },
+      "output": null,
+      "status": "ok",
+      "duration_ms": 6.73
+    },
+    {
+      "component": "tool.create_ticket",
+      "input": {
+        "proposal_id": "aba50a27-b2e8-4982-87ff-e9d34713e497"
+      },
+      "output": {
+        "ticket_id": "T62DFEACE79A3",
+        "service_id": "search",
+        "subject": "Поиск не находит мой файл",
+        "description": "Поиск не находит мой файл, помогите проверить.",
+        "priority": "P3",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "status": "ok",
+      "duration_ms": 6.388
+    },
+    {
+      "component": "http_tool",
+      "input": {
+        "method": "POST",
+        "path": "/tickets",
+        "attempt": 0
+      },
+      "output": {
+        "status": 200
+      },
+      "status": "ok",
+      "duration_ms": 4.295
+    }
+  ],
+  "duration_ms": 7.219
+}

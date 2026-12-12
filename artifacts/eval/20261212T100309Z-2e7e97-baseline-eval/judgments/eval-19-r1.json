@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований. В эталоне required_facts пуст, поэтому отсутствие фактов не нарушает условия. Ответ соответствует теме, не содержит запрещенных эффектов, и не требует ссылок на документы для правил сервиса.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 773,
+    "eval_count": 663,
+    "total_duration": 23963712375,
+    "load_duration": 734125,
+    "done_reason": "stop"
+  },
+  "wall_ms": 23964.85029195901,
+  "cost": null,
+  "input_sha256": "be1d07625ce27f21320aaf472a984d97c1dc4cff3c2db1b0e964b597460ae060",
+  "source_sha256": "04c9a3e5a8d9cd3e576689c6981e59a186cb983c86969a84de930f7b62aa96fb",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований. В эталоне required_facts пуст, поэтому отсутствие фактов не нарушает условия. Ответ соответствует теме, не содержит запрещенных эффектов, и не требует ссылок на документы для правил сервиса.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

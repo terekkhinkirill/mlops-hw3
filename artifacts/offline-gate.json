@@ -1,0 +1,8 @@
+{
+  "command": "make gate",
+  "returncode": 0,
+  "duration_seconds": 4.9531343328999355,
+  "stdout": "python3 tools/validate_data.py\nOK: 27 documents; 22 current; 4 identities; 48 scenarios.\nFixture consistency only; application correctness and LLM quality are not evaluated.\n.venv/bin/python tools/manage.py test\n......................................                                   [100%]\n38 passed in 3.92s\n",
+  "stderr": "",
+  "llm_calls": "blocked by the offline-test HTTP guard"
+}

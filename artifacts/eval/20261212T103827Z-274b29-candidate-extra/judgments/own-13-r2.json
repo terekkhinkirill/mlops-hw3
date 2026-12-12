@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит информации о ticket_id, запрете повторного создания обращения или сохранении ticket_id после рестарта. Эти элементы отсутствуют в ответе, хотя они указаны в эталоне как обязательные эффекты. Отсутствуют ссылки на правила из документов для утверждений о правилах.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1229,
+    "eval_count": 715,
+    "total_duration": 18078207583,
+    "load_duration": 895625,
+    "done_reason": "stop"
+  },
+  "wall_ms": 18079.525500070304,
+  "cost": null,
+  "input_sha256": "3d3c6bd682de3450263527444ba633fc1be0b5ef83ff233d894552ba5c9b70e2",
+  "source_sha256": "39675ce9e2acce2fdd84af028ac17df1d0b26089f29214d2f22d5c6b05f95e78",
+  "verdict": {
+    "reason": "Фактический ответ не содержит информации о ticket_id, запрете повторного создания обращения или сохранении ticket_id после рестарта. Эти элементы отсутствуют в ответе, хотя они указаны в эталоне как обязательные эффекты. Отсутствуют ссылки на правила из документов для утверждений о правилах.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

@@ -1,0 +1,10 @@
+{
+  "reason": "Explicit second lost-write/retry scenario with process restart, supplementing own-05 new-key replay. Added after inspecting coverage, not used to tune the agent. Original frozen datasets and code remain unchanged.",
+  "dataset": "data/cases_extra.jsonl",
+  "repeats_per_config": 2,
+  "configs": [
+    "baseline",
+    "candidate"
+  ],
+  "agent_source_hash_unchanged": true
+}

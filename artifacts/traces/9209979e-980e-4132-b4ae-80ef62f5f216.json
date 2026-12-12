@@ -1,0 +1,104 @@
+{
+  "request_id": "9209979e-980e-4132-b4ae-80ef62f5f216",
+  "trace_id": "3f1fd487368f30fc6131f67166068caa",
+  "config": {
+    "version": "baseline-v1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "semantic",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "7f940e98c84ab29c8a519e49a5e450f6a4753c2b1d7198eeb90f963b1ccb72a2",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "config_hash": "141d616958044b572e401a568f6e8c4536d11895c7bb98d0453c32b66d679fa5"
+  },
+  "events": [
+    {
+      "component": "confirmation",
+      "input": {
+        "user": "alice",
+        "proposal_id": "73d4dcac-1232-4b99-89ec-0311ec618798",
+        "payload_hash": "37f3929cedff570ad02b5efd2156d932905a13c8880b4a91b8900bd06c05626d"
+      },
+      "output": null,
+      "status": "ok",
+      "duration_ms": 232.391
+    },
+    {
+      "component": "tool.create_ticket",
+      "input": {
+        "proposal_id": "73d4dcac-1232-4b99-89ec-0311ec618798"
+      },
+      "output": {
+        "ticket_id": "T5FFDCEEF38D1",
+        "service_id": "search",
+        "subject": "Поиск не находит мой файл",
+        "description": "Поиск не находит мой файл, помогите проверить.",
+        "priority": "P3",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "status": "ok",
+      "duration_ms": 232.039
+    },
+    {
+      "component": "http_tool",
+      "input": {
+        "method": "POST",
+        "path": "/tickets",
+        "attempt": 0
+      },
+      "output": null,
+      "status": "error",
+      "error": "RemoteProtocolError",
+      "duration_ms": 13.398
+    },
+    {
+      "component": "tool_retry",
+      "input": {
+        "attempt": 1,
+        "wait_seconds": 0.2
+      },
+      "output": null,
+      "status": "ok",
+      "duration_ms": 203.944
+    },
+    {
+      "component": "http_tool",
+      "input": {
+        "method": "POST",
+        "path": "/tickets",
+        "attempt": 1
+      },
+      "output": {
+        "status": 200
+      },
+      "status": "ok",
+      "duration_ms": 8.832
+    }
+  ],
+  "duration_ms": 233.007
+}

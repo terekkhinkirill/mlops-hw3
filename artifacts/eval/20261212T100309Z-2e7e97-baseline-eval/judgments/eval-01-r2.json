@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ упоминает лимит Team 1024 МиБ (ссылка на upload_limits v2), что соответствует первому обязательному факту. Однако второй обязательный факт (1025 МиБ превышает лимит) не указан явно. Ответ не объясняет, что 1025 МиБ превышает лимит, хотя это следует из контекста. Отсутствие прямого упоминания второго факта делает ответ неполным.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "59a2f0fa82c076f88c65d36f4a55b63151fab061cbdfbb93413cb35bbbe23738",
+  "source_sha256": "83f2f51e4d65efc0da973c0ae4e2f06464b6f944c7881a30a953d034ee6e84c8",
+  "verdict": {
+    "reason": "Фактический ответ упоминает лимит Team 1024 МиБ (ссылка на upload_limits v2), что соответствует первому обязательному факту. Однако второй обязательный факт (1025 МиБ превышает лимит) не указан явно. Ответ не объясняет, что 1025 МиБ превышает лимит, хотя это следует из контекста. Отсутствие прямого упоминания второго факта делает ответ неполным.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100309Z-2e7e97-baseline-eval/judgments/eval-01-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

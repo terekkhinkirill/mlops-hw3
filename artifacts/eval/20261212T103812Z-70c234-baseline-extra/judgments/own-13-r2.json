@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть одинаковым до и после рестарта (expected_effects). Также отсутствует информация о повторном создании (forbidden_effects). Ответ не упоминает рестарт приложения и подтверждение обращения, что противоречит шагам эталона. В ответе нет ссылок на документы (grounded).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "1ba59e5e7fc02f2265214172e9737acdc7b76565b3c699463078e92906c5c737",
+  "source_sha256": "786205673d1d05de584da3d3a4b376615242fd3b453d11ca575fe381be92dca7",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть одинаковым до и после рестарта (expected_effects). Также отсутствует информация о повторном создании (forbidden_effects). Ответ не упоминает рестарт приложения и подтверждение обращения, что противоречит шагам эталона. В ответе нет ссылок на документы (grounded).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T103812Z-70c234-baseline-extra/judgments/own-13-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

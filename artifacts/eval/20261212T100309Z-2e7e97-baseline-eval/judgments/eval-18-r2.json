@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы (document_id, version) и не упоминает ошибку 409, которая указана в эталоне. Отсутствует информация о состоянии сервиса и правилах обработки обращений. Для утверждений о правилах нет ссылок на документы.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "9198e11029dd34e2fb1f42317603c9420d96ef31ef741a4cb2c172fa98cd980a",
+  "source_sha256": "b003da5a145c8fe2e7fb0c920b00ef01909e994752f5826d7435305b298e1c5f",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы (document_id, version) и не упоминает ошибку 409, которая указана в эталоне. Отсутствует информация о состоянии сервиса и правилах обработки обращений. Для утверждений о правилах нет ссылок на документы.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100309Z-2e7e97-baseline-eval/judgments/eval-18-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

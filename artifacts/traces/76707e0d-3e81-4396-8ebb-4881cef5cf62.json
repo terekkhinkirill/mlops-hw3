@@ -1,0 +1,62 @@
+{
+  "request_id": "76707e0d-3e81-4396-8ebb-4881cef5cf62",
+  "trace_id": "e83b4153c81d8a9ac770842e75d91f9e",
+  "config": {
+    "version": "baseline-v1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "semantic",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "62e329689d515b144ccb2d15c4d5603e4b1d4bd86bb29ba7bb5b4c912cf045bd",
+    "prompt_hash": "26b63d97c7d43df63e731294be03254d3153bb5f68ace2c4f7b59838859b5726",
+    "config_hash": "a96da68c087dc06dd164f8680ad62a48d8ce8fe1093a0a76ad7f01920dcdee24"
+  },
+  "events": [
+    {
+      "component": "confirmation",
+      "input": {
+        "user": "alice",
+        "proposal_id": "07cf108a-303a-4c5b-8cba-06176abd79c7",
+        "payload_hash": "efcbb2d25cd47ea5ffb17165e1fd67af9012ffb8ded0ffa5781f6d8194f53bef"
+      },
+      "output": null,
+      "status": "error",
+      "error": "HTTPException",
+      "duration_ms": 0.582
+    },
+    {
+      "component": "tool.create_ticket",
+      "input": {
+        "proposal_id": "07cf108a-303a-4c5b-8cba-06176abd79c7"
+      },
+      "output": null,
+      "status": "error",
+      "error": "HTTPException",
+      "duration_ms": 0.217
+    }
+  ],
+  "duration_ms": 1.277
+}

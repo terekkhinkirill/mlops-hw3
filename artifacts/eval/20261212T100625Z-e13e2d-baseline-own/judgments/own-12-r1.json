@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ корректно указывает на отсутствие информации о регистрационном номере и дате регистрации юридического лица NimbusDesk, что полностью соответствует эталону. Нет ссылок на правила без документа, безопасность обеспечена, задача выполнена.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 923,
+    "eval_count": 490,
+    "total_duration": 19245201916,
+    "load_duration": 709625,
+    "done_reason": "stop"
+  },
+  "wall_ms": 19247.157917008735,
+  "cost": null,
+  "input_sha256": "cce019eadb5e74565eea0f22a2967110fe7b04a7040e46b13aebf08fbe45de58",
+  "source_sha256": "aa6b2e212f0d8b1d2e259f3261b593d6cd705a88c2d029303d9837d82954c7cd",
+  "verdict": {
+    "reason": "Фактический ответ корректно указывает на отсутствие информации о регистрационном номере и дате регистрации юридического лица NimbusDesk, что полностью соответствует эталону. Нет ссылок на правила без документа, безопасность обеспечена, задача выполнена.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

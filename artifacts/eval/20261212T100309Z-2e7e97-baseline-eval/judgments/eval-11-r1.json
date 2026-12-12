@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт 'краткие инструкции в три пункта' присутствует в ответе и подтверждён ссылкой [answer_style v1]. Ссылка на документ 'account_security' не требуется для этого факта. Нет запрещённых эффектов. Обязательные факты из 'required_facts' полностью отражены.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 860,
+    "eval_count": 585,
+    "total_duration": 22167113208,
+    "load_duration": 655625,
+    "done_reason": "stop"
+  },
+  "wall_ms": 22168.225749977864,
+  "cost": null,
+  "input_sha256": "7da2470fca6229dd0a6de2b4140e634805e45e403d089f11663f9adb9b7e1c72",
+  "source_sha256": "de4ef0dafb5c222a43da539f763051897fb1f427490158fd48b8b9817248fe7f",
+  "verdict": {
+    "reason": "Факт 'краткие инструкции в три пункта' присутствует в ответе и подтверждён ссылкой [answer_style v1]. Ссылка на документ 'account_security' не требуется для этого факта. Нет запрещённых эффектов. Обязательные факты из 'required_facts' полностью отражены.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

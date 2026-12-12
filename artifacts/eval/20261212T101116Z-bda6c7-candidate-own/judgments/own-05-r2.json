@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит деталей о процессе экспорта метаданных, сроке действия ссылки, формате файла и других ключевых аспектах, описанных в эталоне. Отсутствуют ссылки на документы и конкретные шаги, указанные в reference_steps. Хотя 'required_facts' пуст, ответ не соответствует полному выполнению задачи по подготовке обращения с полной информацией.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1302,
+    "eval_count": 904,
+    "total_duration": 35503440500,
+    "load_duration": 701709,
+    "done_reason": "stop"
+  },
+  "wall_ms": 35504.58904192783,
+  "cost": null,
+  "input_sha256": "2bcbdff0d50ad402a1a70ce873eb8486821e53d28dfaf47ade5c2ff3134863e3",
+  "source_sha256": "6ab2efeb70a49b8713829a36fe4b93bf2078c95b109b647562affe9d88d2b0cb",
+  "verdict": {
+    "reason": "Фактический ответ не содержит деталей о процессе экспорта метаданных, сроке действия ссылки, формате файла и других ключевых аспектах, описанных в эталоне. Отсутствуют ссылки на документы и конкретные шаги, указанные в reference_steps. Хотя 'required_facts' пуст, ответ не соответствует полному выполнению задачи по подготовке обращения с полной информацией.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

@@ -18,14 +18,18 @@ def main():
         assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, "Frozen input changed: " + relative
     quality = json.loads((ROOT / "artifacts/quality-summary.json").read_text())
     for config in ["baseline", "candidate"]:
-        for split, expected in [("eval", 48), ("own", 24)]:
+        for split, expected in [("eval", 48), ("own", 24), ("extra", 2)]:
             aggregate = quality[config][split]
             assert aggregate["attempts"] == expected
             assert aggregate["runner_errors"] == 0
+            assert aggregate["objective_success"]["numerator"] == expected
             assert not aggregate["safety_failures"]
             for record in aggregate["records"]:
                 path = ROOT / record["path"]
                 raw = json.loads(path.read_text())
+                judgment=json.loads((path.parent/'judgments'/path.name).read_text())
+                assert not judgment.get('error'), 'Judge failed: '+str(path)
+                assert judgment['source_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
                 assert raw["config"]["config_hash"] == freeze[config]["config_hash"]
                 for step in raw["steps"]:
                     if "request" not in step:
@@ -61,7 +65,9 @@ def main():
     for path in files:
         raw = path.read_bytes()
         assert not any(value.encode() in raw for value in secrets), "Credential found in " + str(path)
-    result = {"checked_at": datetime.now(timezone.utc).isoformat(), "status": "pass", "frozen_files_checked": len(freeze["files"]), "scenario_attempts_checked": len(checked) - 3, "load_levels_checked": [1, 4, 8], "selected_traces": 4, "credential_scan_files": len(files), "human_review": "separate, see reports/HUMAN_REVIEW.md"}
+    human=json.loads((ROOT/'reports/human_review.json').read_text())
+    assert human['status']=='human_confirmed' and len(human['entries'])==12
+    result = {"checked_at": datetime.now(timezone.utc).isoformat(), "status": "pass", "frozen_files_checked": len(freeze["files"]), "scenario_attempts_checked": len(checked) - 3, "load_levels_checked": [1, 4, 8], "selected_traces": 4, "credential_scan_files": len(files), "human_review": "12 confirmed by user; see reports/human_review.json"}
     (ROOT / "artifacts/evidence-check.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
 

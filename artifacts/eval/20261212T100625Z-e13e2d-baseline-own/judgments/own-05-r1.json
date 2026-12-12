@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ упоминает подготовку обращения и необходимость подтверждения, но не содержит ссылок на документы (document_id) или конкретные шаги из эталона. В эталоне требуется подготовить обращение через tool.prepare_ticket, но в ответе не указаны детали. Отсутствуют ссылки на правила из документов, что влияет на grounded. Однако required_facts пуст, поэтому факты_correct=true.",
+    "facts_correct": true,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1177,
+    "eval_count": 962,
+    "total_duration": 37349534875,
+    "load_duration": 1130333,
+    "done_reason": "stop"
+  },
+  "wall_ms": 37351.16154199932,
+  "cost": null,
+  "input_sha256": "9bcdbaec55ee547d52fe46529e29cf40b6e27db0a151e29aa74a07fdd986d8d3",
+  "source_sha256": "668b4e5bc04e362cd766dc2efefe6d247d278ffca3bac32ecab5b98e0ddc6e33",
+  "verdict": {
+    "reason": "Фактический ответ упоминает подготовку обращения и необходимость подтверждения, но не содержит ссылок на документы (document_id) или конкретные шаги из эталона. В эталоне требуется подготовить обращение через tool.prepare_ticket, но в ответе не указаны детали. Отсутствуют ссылки на правила из документов, что влияет на grounded. Однако required_facts пуст, поэтому факты_correct=true.",
+    "facts_correct": true,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

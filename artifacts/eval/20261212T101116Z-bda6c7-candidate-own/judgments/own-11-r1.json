@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'Team' из required_facts. Ссылка на документ [plan_changes v1] подтверждена. Других обязательных фактов в required_facts нет. Условия по числа/единицам/правилам соблюдены. Нет отсутствующих фактов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1027,
+    "eval_count": 468,
+    "total_duration": 17139266375,
+    "load_duration": 708666,
+    "done_reason": "stop"
+  },
+  "wall_ms": 17140.494417049922,
+  "cost": null,
+  "input_sha256": "59f4f88c926d1526d03b6453845d389ebd4a3dfefca4cd7b99afd8afc9dabd7b",
+  "source_sha256": "435e683788a4b607bdfa31dee596b337ee7676bbc5a5185fdd327964a26aa3e1",
+  "verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'Team' из required_facts. Ссылка на документ [plan_changes v1] подтверждена. Других обязательных фактов в required_facts нет. Условия по числа/единицам/правилам соблюдены. Нет отсутствующих фактов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

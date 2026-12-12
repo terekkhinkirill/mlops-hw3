@@ -1,4 +1,4 @@
-.PHONY: bootstrap ollama models up health seed test test-local eval load down clean use chat validate gate judge
+.PHONY: bootstrap ollama models up health seed test test-local eval load down clean use chat validate gate judge report
 PY := .venv/bin/python
 CONFIG ?= baseline
 CONCURRENCY ?= 4
@@ -38,3 +38,5 @@ validate:
 gate: validate test
 judge:
 	$(PY) tools/judge.py $(RUNS)
+report:
+	$(PY) tools/build_report.py

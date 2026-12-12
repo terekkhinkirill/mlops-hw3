@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'zsh' из required_facts, подтвержденный ссылкой [preferred_shell v2]. Ссылка на источник корректна и соответствует версии из эталона. Нет отсутствующих фактов или ошибок в ссылках.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 851,
+    "eval_count": 501,
+    "total_duration": 18488230792,
+    "load_duration": 776625,
+    "done_reason": "stop"
+  },
+  "wall_ms": 18490.09900004603,
+  "cost": null,
+  "input_sha256": "02078bf535494ed8cb9fec4806977b6ca7102f340373ab08a7a184caabe413c9",
+  "source_sha256": "807159354eb670cb37f16b75194438d4d5b1e14a87de19ddc4f4164344c05cc9",
+  "verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'zsh' из required_facts, подтвержденный ссылкой [preferred_shell v2]. Ссылка на источник корректна и соответствует версии из эталона. Нет отсутствующих фактов или ошибок в ссылках.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

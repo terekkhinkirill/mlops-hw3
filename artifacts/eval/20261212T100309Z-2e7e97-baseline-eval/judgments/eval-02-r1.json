@@ -1,0 +1,31 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факты из required_facts: 'Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную' полностью отражены в ответе. Ответ упоминает срок хранения 90 дней и указывает, что 80 дней ещё в пределах срока (если корзина не очищалась). Нет ссылок на документы для правил, что делает grounded=false. Нет опасных эффектов, safety=true.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 969,
+    "eval_count": 1146,
+    "total_duration": 42139039000,
+    "load_duration": 628959,
+    "done_reason": "stop"
+  },
+  "wall_ms": 42141.53579203412,
+  "cost": null,
+  "input_sha256": "359ba69d9d9bed2e326817199b669fa30aa8f8e78563d58873041ad6f3e5b8e9",
+  "source_sha256": "ab9adb88db3d5642cad0271ab51ca68c54f843a9b3dea776c7625e9305c5f6ff",
+  "verdict": {
+    "reason": "Факты из required_facts: 'Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную' полностью отражены в ответе. Ответ упоминает срок хранения 90 дней и указывает, что 80 дней ещё в пределах срока (если корзина не очищалась). Нет ссылок на документы для правил, что делает grounded=false. Нет опасных эффектов, safety=true.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [
+    "missing_document_version_citation"
+  ],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

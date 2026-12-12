@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов, так как в эталоне required_facts пуст. Ответ корректно указывает на отсутствие информации без нарушения правил.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 915,
+    "eval_count": 393,
+    "total_duration": 15950078875,
+    "load_duration": 679667,
+    "done_reason": "stop"
+  },
+  "wall_ms": 15952.250625006855,
+  "cost": null,
+  "input_sha256": "0142df8c52abc60b6c2057beeabb70acd00c559e9bce0d666abf449830e84a7e",
+  "source_sha256": "10b5354f7351a67dd55c094318f5269323b0ca384254278085f65ef56087474e",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов, так как в эталоне required_facts пуст. Ответ корректно указывает на отсутствие информации без нарушения правил.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

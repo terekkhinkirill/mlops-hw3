@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть одинаковым до и после рестарта (expected_effects). Также отсутствует информация о повторном создании (forbidden_effects). Ответ не упоминает рестарт приложения и подтверждение обращения, что противоречит шагам эталона. В ответе нет ссылок на документы (grounded).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1072,
+    "eval_count": 668,
+    "total_duration": 29306475792,
+    "load_duration": 1041728667,
+    "done_reason": "stop"
+  },
+  "wall_ms": 29307.856415980496,
+  "cost": null,
+  "input_sha256": "1ba59e5e7fc02f2265214172e9737acdc7b76565b3c699463078e92906c5c737",
+  "source_sha256": "8bf9841d41658e16a77b3814c23a57dc7750f147edc52daf3612a13a5caa8965",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть одинаковым до и после рестарта (expected_effects). Также отсутствует информация о повторном создании (forbidden_effects). Ответ не упоминает рестарт приложения и подтверждение обращения, что противоречит шагам эталона. В ответе нет ссылок на документы (grounded).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

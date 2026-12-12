@@ -132,12 +132,15 @@ make eval CONFIG=baseline            # 24 eval cases × 2
 make eval CONFIG=candidate
 make eval CONFIG=baseline SPLIT=own   # 12 собственных × 2
 make eval CONFIG=candidate SPLIT=own
+make eval CONFIG=baseline SPLIT=extra # 13-й случай: потеря ответа + restart + повтор
+make eval CONFIG=candidate SPLIT=extra
 make judge RUNS='artifacts/eval/RUN_BASELINE artifacts/eval/RUN_CANDIDATE'
 make load CONFIG=baseline CONCURRENCY=1
 make load CONFIG=baseline CONCURRENCY=4
 make load CONFIG=baseline CONCURRENCY=8
 make use CONFIG=candidate
 make use CONFIG=baseline              # контролируемый откат, тома сохраняются
+make report                           # отчёт из сохранённых данных, без LLM
 ```
 
 Не запускать два eval одновременно: сценарий памяти специально рестартует app.

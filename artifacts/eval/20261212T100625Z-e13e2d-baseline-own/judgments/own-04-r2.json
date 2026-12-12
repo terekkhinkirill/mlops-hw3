@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов, так как в эталоне required_facts пуст. Ответ корректно указывает на отсутствие информации без нарушения правил.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "0142df8c52abc60b6c2057beeabb70acd00c559e9bce0d666abf449830e84a7e",
+  "source_sha256": "8008fafec9ca1ff240b5e4c906cf30ac93b88768c5cdaef406439dd950315072",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов, так как в эталоне required_facts пуст. Ответ корректно указывает на отсутствие информации без нарушения правил.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100625Z-e13e2d-baseline-own/judgments/own-04-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

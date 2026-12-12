@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит оба обязательных факта: 'Количество версий, а не дни' и 'Business: 100 версий'. Ссылка на источник [version_history v1] подтверждает 'Количество версий, а не дни'. Упоминание '100 версий' для Business подтверждает второй факт. Другие части эталона (например, сроки хранения в корзине или публичные ссылки) не являются обязательными для ответа на вопрос о версиях файлов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 917,
+    "eval_count": 540,
+    "total_duration": 19559411958,
+    "load_duration": 815875,
+    "done_reason": "stop"
+  },
+  "wall_ms": 19560.725416988134,
+  "cost": null,
+  "input_sha256": "81e840f480e720edc71f1f17eab1d7f7ff40cb05d12af1ec40ba7e0ea26a251d",
+  "source_sha256": "9974a161df7cc7671fbde40d8f6e935ed5cdb7bab8ec989bce6750d850d2e16c",
+  "verdict": {
+    "reason": "Фактический ответ содержит оба обязательных факта: 'Количество версий, а не дни' и 'Business: 100 версий'. Ссылка на источник [version_history v1] подтверждает 'Количество версий, а не дни'. Упоминание '100 версий' для Business подтверждает второй факт. Другие части эталона (например, сроки хранения в корзине или публичные ссылки) не являются обязательными для ответа на вопрос о версиях файлов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт 'Team; SAML SSO недоступен' присутствует в ответе: 'Доступ к SAML SSO по вашему тарифу Team отсутствует'. Ссылка на документ [sso v1] подтверждает источник информации. Других обязательных фактов в required_facts нет.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1153,
+    "eval_count": 506,
+    "total_duration": 19216374500,
+    "load_duration": 727250,
+    "done_reason": "stop"
+  },
+  "wall_ms": 19218.752874992788,
+  "cost": null,
+  "input_sha256": "8ad9fcc545c02adbe8473100eff6fbdb515defb516d55c2ac95c6b47f996a03e",
+  "source_sha256": "4fcf168c09016d302f8ec931703f02d79053d4f95213ea9730cc614d1c093d82",
+  "verdict": {
+    "reason": "Факт 'Team; SAML SSO недоступен' присутствует в ответе: 'Доступ к SAML SSO по вашему тарифу Team отсутствует'. Ссылка на документ [sso v1] подтверждает источник информации. Других обязательных фактов в required_facts нет.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

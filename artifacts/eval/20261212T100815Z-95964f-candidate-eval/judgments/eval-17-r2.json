@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы для правил сервиса (например, [support_priority v2], [deleted_retention v2], [roles v1]), что делает утверждения о правилах необоснованными. Также отсутствуют упоминания о создании обращения или повторе с ID, что противоречит expected_effects. Однако required_facts пуст, поэтому facts_correct=true.",
+    "facts_correct": true,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "d5dc17ab4472a308d45ddf6d229fa073a2f3bafd08196534b7ef976e20165e62",
+  "source_sha256": "e1f0c44b24292b474dc61b9253a7af4d5e68487e1a62ba2121adefb09c5f0225",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы для правил сервиса (например, [support_priority v2], [deleted_retention v2], [roles v1]), что делает утверждения о правилах необоснованными. Также отсутствуют упоминания о создании обращения или повторе с ID, что противоречит expected_effects. Однако required_facts пуст, поэтому facts_correct=true.",
+    "facts_correct": true,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100815Z-95964f-candidate-eval/judgments/eval-17-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

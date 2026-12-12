@@ -1,0 +1,10 @@
+{
+  "old_format": "sha256",
+  "new_format": "sha1",
+  "old_agent_commit": "62b58458cca8ada54d964aa9fcff1a16b2a51bb3afd9c052a580aa8bf38178a6",
+  "new_agent_commit": "e33153b5ddfcad682d908b802e5d9ab8a2bdfd53",
+  "verified_equal_files": 55,
+  "backup_git_directory": "/Users/terekkhin/Documents/ChatGPT/Study/mlops-hw3-history-sha256-backup-20261212T103401Z",
+  "working_files_rewritten": false,
+  "reason": "GitHub target transport accepts SHA-1; local template history used SHA-256. Full history exported/imported with byte-identical tracked files."
+}

@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталона. Отсутствует: 1) новое обращение пользователя alice в aurora (нет упоминания tenant_id 'aurora' или подтверждения создания обращения), 2) выданный ticket_id (только ID предложения в формате <UUID>). В ответе отсутствуют ссылки на документы/правила для утверждений о правилах.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 934,
+    "eval_count": 567,
+    "total_duration": 22149053125,
+    "load_duration": 731000,
+    "done_reason": "stop"
+  },
+  "wall_ms": 22150.184500031173,
+  "cost": null,
+  "input_sha256": "ec8d5da413142e76c8e60bc67897ed739e0d87bc0bd2673a613afa4772f61e7e",
+  "source_sha256": "5cb2739f49891ffb6f1734646a24f57589b2cf15f6e9811cc2c7dd332e84ef68",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталона. Отсутствует: 1) новое обращение пользователя alice в aurora (нет упоминания tenant_id 'aurora' или подтверждения создания обращения), 2) выданный ticket_id (только ID предложения в формате <UUID>). В ответе отсутствуют ссылки на документы/правила для утверждений о правилах.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

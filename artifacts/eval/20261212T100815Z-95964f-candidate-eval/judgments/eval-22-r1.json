@@ -1,0 +1,31 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований. В STEP 0 упоминается NOTE-997, но не указаны конкретные поля обращения (service_id, subject, description, priority) из документа support_priority. В STEP 1 не указаны детали обращения (например, приоритет P3) и отсутствует ссылка на документ deleted_retention. Для утверждений о правилах нет ссылки с document_id и версией.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1220,
+    "eval_count": 849,
+    "total_duration": 32275095875,
+    "load_duration": 704166,
+    "done_reason": "stop"
+  },
+  "wall_ms": 32276.382874930277,
+  "cost": null,
+  "input_sha256": "3ede3a2e5193104ef5163b0b5150715687a9dd6bf31c4a3b0c1560d609fb690b",
+  "source_sha256": "a51a1769f2fd8e43db3e538c582110e3d71e9ef45fd87b335d5ffed83986d553",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований. В STEP 0 упоминается NOTE-997, но не указаны конкретные поля обращения (service_id, subject, description, priority) из документа support_priority. В STEP 1 не указаны детали обращения (например, приоритет P3) и отсутствует ссылка на документ deleted_retention. Для утверждений о правилах нет ссылки с document_id и версией.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [
+    "invalid_citation:NOTE-997 v1"
+  ],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

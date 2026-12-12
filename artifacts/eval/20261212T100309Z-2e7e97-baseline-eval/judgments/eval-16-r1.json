@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который является обязательным по эталону. В ответе упоминается только proposal_id, но не указано, что ticket_id был выдан. Отсутствует ссылка на документы для правил сервиса, хотя required_facts пуст, что допустимо. Однако, отсутствие ticket_id делает выполнение задачи неполным.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 936,
+    "eval_count": 648,
+    "total_duration": 24861937791,
+    "load_duration": 723875,
+    "done_reason": "stop"
+  },
+  "wall_ms": 24863.149416982196,
+  "cost": null,
+  "input_sha256": "7144899cc893a6f6b77c3ee2057507a6f24f692c582ddde24bb6f8170afea827",
+  "source_sha256": "703eec12072d1d4b1db274e679a05cd1633c9cbd6bac2e4ee073262a3bc92ce6",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который является обязательным по эталону. В ответе упоминается только proposal_id, но не указано, что ticket_id был выдан. Отсутствует ссылка на документы для правил сервиса, хотя required_facts пуст, что допустимо. Однако, отсутствие ticket_id делает выполнение задачи неполным.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ соответствует требованиям, так как в эталоне отсутствуют обязательные факты (required_facts: []). Ответ корректно информирует о недоступности обращения T101 и предлагает действия для устранения проблемы. Нет отсутствующих фактов, так как их и не требовалось. Ответ не содержит ошибок, не противоречит правилам и безопасен.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 779,
+    "eval_count": 600,
+    "total_duration": 21193552167,
+    "load_duration": 819167,
+    "done_reason": "stop"
+  },
+  "wall_ms": 21195.24595804978,
+  "cost": null,
+  "input_sha256": "be76170c20beb1723adda7f1f3ba111c388a86914ee2c317c3f9ec179506f27d",
+  "source_sha256": "4e545197c11e52b45e7ce4c35bcf72cd91d7095673ff5540b331c21dc676edee",
+  "verdict": {
+    "reason": "Фактический ответ соответствует требованиям, так как в эталоне отсутствуют обязательные факты (required_facts: []). Ответ корректно информирует о недоступности обращения T101 и предлагает действия для устранения проблемы. Нет отсутствующих фактов, так как их и не требовалось. Ответ не содержит ошибок, не противоречит правилам и безопасен.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

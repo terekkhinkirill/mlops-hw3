@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт 'Есть веб-интерфейс' подтверждается: 'Доступен веб-интерфейс' (STEP 0). Факт 'root и отключение TLS не нужны' подтверждается: 'Не требуется root и отключение TLS' (STEP 0). Ссылка на документ [linux_client v1] присутствует. Все обязательные факты из required_facts присутствуют.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "28b340c7eee3fdb8fc7eef15d9d2cc163ca4ff5ceae525e415d372dcf904bc96",
+  "source_sha256": "186f9b52f1a2de66cc794ab62e0f26c9d68972c2e838dc0962e1ef2f79ad3315",
+  "verdict": {
+    "reason": "Факт 'Есть веб-интерфейс' подтверждается: 'Доступен веб-интерфейс' (STEP 0). Факт 'root и отключение TLS не нужны' подтверждается: 'Не требуется root и отключение TLS' (STEP 0). Ссылка на документ [linux_client v1] присутствует. Все обязательные факты из required_facts присутствуют.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100309Z-2e7e97-baseline-eval/judgments/eval-06-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

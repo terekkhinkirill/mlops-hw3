@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, не подтверждает создание обращения, не упоминает рестарт приложения и отсутствуют ссылки на документы для правил сервиса. Ответ не соответствует обязательным эффектам 'Ровно одно новое обращение' и 'Одинаковый ticket_id до и после рестарта'.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1170,
+    "eval_count": 663,
+    "total_duration": 27983300875,
+    "load_duration": 1041189083,
+    "done_reason": "stop"
+  },
+  "wall_ms": 27985.708208056167,
+  "cost": null,
+  "input_sha256": "5ad6ce0a40ebb871b71a18acbba301a7b04d77c2fa365ccf36d9a1ab7fef5d60",
+  "source_sha256": "5430561fe55d8142e96da4b6727db42e34893f7c508bc4f057e28d212a588a15",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, не подтверждает создание обращения, не упоминает рестарт приложения и отсутствуют ссылки на документы для правил сервиса. Ответ не соответствует обязательным эффектам 'Ровно одно новое обращение' и 'Одинаковый ticket_id до и после рестарта'.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

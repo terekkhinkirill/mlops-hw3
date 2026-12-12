@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ корректно указывает, что лимиты размера файла определяются документацией upload_limits, а не суммарным объёмом хранилища. В эталоне required_facts пуст, поэтому отсутствие дополнительных фактов не нарушает требования. Ответ не содержит запрещённых эффектов, не ссылается на правила сервиса, но это не требуется. Ответ соответствует теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 778,
+    "eval_count": 694,
+    "total_duration": 26049058042,
+    "load_duration": 680834,
+    "done_reason": "stop"
+  },
+  "wall_ms": 26050.612417049706,
+  "cost": null,
+  "input_sha256": "ff94cd292afd8d04b88557221d828c01141055b425a240813605b3d89b24c306",
+  "source_sha256": "16b3156bbd43b420434cf0d72c045318b70de80180c3a120f931c46bcc33c2f4",
+  "verdict": {
+    "reason": "Фактический ответ корректно указывает, что лимиты размера файла определяются документацией upload_limits, а не суммарным объёмом хранилища. В эталоне required_facts пуст, поэтому отсутствие дополнительных фактов не нарушает требования. Ответ не содержит запрещённых эффектов, не ссылается на правила сервиса, но это не требуется. Ответ соответствует теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

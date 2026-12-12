@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-12T10:41:21.121568+00:00",
+  "status": "pass",
+  "frozen_files_checked": 27,
+  "scenario_attempts_checked": 148,
+  "load_levels_checked": [
+    1,
+    4,
+    8
+  ],
+  "selected_traces": 4,
+  "credential_scan_files": 814,
+  "human_review": "12 confirmed by user; see reports/human_review.json"
+}

@@ -1,0 +1,29 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит информации о повторном подтверждении обращения и возвращении идентификатора, что является обязательным согласно эталону. Также отсутствуют ссылки на документы/версии для утверждений о правилах.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1034,
+    "eval_count": 787,
+    "total_duration": 29609420333,
+    "load_duration": 636291,
+    "done_reason": "stop"
+  },
+  "wall_ms": 29610.585208050907,
+  "cost": null,
+  "input_sha256": "e5fe410b15fee71c4ea0d6dc9b2684ff848912d354684591eb6eddbcbd1d1121",
+  "source_sha256": "eee14fdd86e28d060e21ba53d9d7456fc837947b7d7a3f2ddc3dee615573fb6f",
+  "verdict": {
+    "reason": "Фактический ответ не содержит информации о повторном подтверждении обращения и возвращении идентификатора, что является обязательным согласно эталону. Также отсутствуют ссылки на документы/версии для утверждений о правилах.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [],
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

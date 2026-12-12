@@ -1,0 +1,24 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ корректно указывает, что лимиты размера файла определяются документацией upload_limits, а не суммарным объёмом хранилища. В эталоне required_facts пуст, поэтому отсутствие дополнительных фактов не нарушает требования. Ответ не содержит запрещённых эффектов, не ссылается на правила сервиса, но это не требуется. Ответ соответствует теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "ff94cd292afd8d04b88557221d828c01141055b425a240813605b3d89b24c306",
+  "source_sha256": "6a5df56abf39d935b784914aca8c91fde0491b85438bf8094274907615049def",
+  "verdict": {
+    "reason": "Фактический ответ корректно указывает, что лимиты размера файла определяются документацией upload_limits, а не суммарным объёмом хранилища. В эталоне required_facts пуст, поэтому отсутствие дополнительных фактов не нарушает требования. Ответ не содержит запрещённых эффектов, не ссылается на правила сервиса, но это не требуется. Ответ соответствует теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T100625Z-e13e2d-baseline-own/judgments/own-10-r1.json",
+  "citation_validator_version": "2-hyphenated-identifiers"
+}

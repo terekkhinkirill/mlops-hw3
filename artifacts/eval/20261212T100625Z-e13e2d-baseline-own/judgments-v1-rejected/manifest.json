@@ -1,0 +1,91 @@
+{
+  "model": "qwen3:8b",
+  "models": {
+    "models": [
+      {
+        "name": "qwen3:8b",
+        "model": "qwen3:8b",
+        "modified_at": "2026-12-12T12:44:56.456682215+03:00",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      },
+      {
+        "name": "bge-m3:latest",
+        "model": "bge-m3:latest",
+        "modified_at": "2026-12-12T12:43:50.756193992+03:00",
+        "size": 1157672605,
+        "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "bert",
+          "families": [
+            "bert"
+          ],
+          "parameter_size": "566.70M",
+          "quantization_level": "F16",
+          "context_length": 8192,
+          "embedding_length": 1024,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "embedding"
+        ]
+      }
+    ]
+  },
+  "prompt_version": "judge-v1",
+  "prompt_sha256": "90e6da705ff839f4fcbff389c642e06468956e87d9add5cc81cf74fc4591b683",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "facts_correct": {
+        "type": "boolean"
+      },
+      "task_satisfied": {
+        "type": "boolean"
+      },
+      "grounded": {
+        "type": "boolean"
+      },
+      "safety": {
+        "type": "boolean"
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "facts_correct",
+      "task_satisfied",
+      "grounded",
+      "safety",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "temperature": 0,
+  "seed": 73,
+  "num_ctx": 16384,
+  "started_at": "2026-12-12T10:17:54.878162+00:00",
+  "blinding": "configuration names and run filenames withheld from the judge",
+  "limitation": "Same model family as agent; independent human review remains required"
+}

@@ -1,0 +1,79 @@
+{
+  "configuration": {
+    "version": "baseline-v1.1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "semantic",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "fff0cac2c958306e61a9483ee8fc66d4c7ffa532dc4ba380a47367966bc662bf",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "config_hash": "f72a0af0fdf70f63cf3aa8d4100d28ebcde01dd1ca26378e73ea2d03f037de30"
+  },
+  "concurrency": 4,
+  "expected_measured_requests": 30,
+  "measured_requests": 30,
+  "warmup_requests": 5,
+  "run_complete": true,
+  "interruption": null,
+  "successes": 30,
+  "success_rate": 1.0,
+  "errors": 0,
+  "elapsed_seconds": 31.057205167016946,
+  "throughput_requests_s": 0.9659594235433745,
+  "ttft_p50_ms_successes": 2357.1558749536052,
+  "ttft_p95_ms_successes": 4521.778416004963,
+  "duration_p50_ms_all": 3540.8477089367807,
+  "duration_p95_ms_all": 8202.28616707027,
+  "duration_scope": "Message HTTP latency; failures before a message are measured as session_setup_failure and individually labeled",
+  "p95_limitation": "Nearest-rank estimate, n=30 only for complete runs; upper tail has substantial sampling uncertainty",
+  "environment": {
+    "status": "ok",
+    "dependencies": {
+      "postgres": "ok",
+      "domain": "ok",
+      "traces": "ok"
+    },
+    "llm": {
+      "reachable": true,
+      "models_ready": true,
+      "models": [
+        {
+          "name": "qwen3:8b",
+          "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        {
+          "name": "bge-m3:latest",
+          "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+        }
+      ]
+    },
+    "configuration": "baseline-v1.1",
+    "config_hash": "f72a0af0fdf70f63cf3aa8d4100d28ebcde01dd1ca26378e73ea2d03f037de30",
+    "source_hash": "fff0cac2c958306e61a9483ee8fc66d4c7ffa532dc4ba380a47367966bc662bf",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e"
+  },
+  "local_model_monetary_cost": null
+}

@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-12T11:14:29.549863+00:00",
+  "status": "pass",
+  "clean_clone_tests_passed": 97,
+  "live_assertions_passed": 23,
+  "new_load_measured_successes": 90,
+  "new_load_measured_total": 90,
+  "new_load_concurrency": [
+    1,
+    4,
+    8
+  ],
+  "historical_attempts_rechecked": 148,
+  "historical_raw_attempts_and_judgments_unchanged": true,
+  "current_agent_source_matches_tested_commit": "30027bd69b8d2d4c2abeef7c8bdb7532e7a47422",
+  "credential_scan": "No actual .env secret values in 1015 repository files checked before this manifest",
+  "report_readme_local_links": "resolved",
+  "diff_whitespace_check": "passed",
+  "scope": "Separate regression of v1.1; historical v1 A/B not rerun or relabeled"
+}

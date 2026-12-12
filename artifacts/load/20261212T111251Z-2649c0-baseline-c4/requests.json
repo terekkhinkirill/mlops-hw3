@@ -1,0 +1,1927 @@
+[
+  {
+    "index": 0,
+    "text": "Привет! Одним предложением опиши, чем ты можешь помочь.",
+    "warmup": true,
+    "success": true,
+    "ttft_ms": 100.07679206319153,
+    "request_id": "9def007f-03ed-4c4a-bbbe-e9fd0ef77762",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.6022499660030007,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1810,
+      "output_tokens": 43,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1810,
+          "output_tokens": 43,
+          "provider_ttft_ms": 63.68974999986676,
+          "wall_ms": 1044.0659590003634,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1041.757542,
+          "load_duration_ms": 1.255625,
+          "prompt_eval_duration_ms": 24.257,
+          "eval_duration_ms": 981.288
+        }
+      ],
+      "ttft_ms": 98.41025000059744,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Привет! Одним предложением опиши, чем ты можешь помочь."
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 1080.0180420001197
+    },
+    "answer": "Привет! Я могу помочь с поддержкой NimbusDesk, подготовкой обращений, проверкой статуса сервисов и предоставлением информации о текущем тарифе.",
+    "duration_ms": 1091.4837500313297
+  },
+  {
+    "index": 1,
+    "text": "Какой максимальный размер файла на Team?",
+    "warmup": true,
+    "success": true,
+    "ttft_ms": 93.37454196065664,
+    "request_id": "a1bc021f-9909-4a5d-a2d7-e27f6b3ef4f0",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.1716670598834753,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1925,
+      "output_tokens": 33,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1925,
+          "output_tokens": 33,
+          "provider_ttft_ms": 60.70479200025147,
+          "wall_ms": 897.1561669995936,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 894.692083,
+          "load_duration_ms": 0.996667,
+          "prompt_eval_duration_ms": 23.938,
+          "eval_duration_ms": 835.62
+        }
+      ],
+      "ttft_ms": 92.05591599948093,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой максимальный размер файла на Team?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 929.9715829993147
+    },
+    "answer": "Максимальный размер одного файла на тарифе Team — 1024 МиБ. Источник [upload_limits v2].",
+    "duration_ms": 942.016709013842
+  },
+  {
+    "index": 2,
+    "text": "Какой тариф у моей организации сейчас?",
+    "warmup": true,
+    "success": true,
+    "ttft_ms": 855.4257500218228,
+    "request_id": "03117227-a4b6-4648-8959-a9c3677175f0",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 5.714249913580716,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 2,
+      "input_tokens": 3926,
+      "output_tokens": 72,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1902,
+          "output_tokens": 16,
+          "provider_ttft_ms": null,
+          "wall_ms": 460.18083400031173,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 455.03275,
+          "load_duration_ms": 1.093458,
+          "prompt_eval_duration_ms": 52.398,
+          "eval_duration_ms": 357.984
+        },
+        {
+          "kind": "usage",
+          "input_tokens": 2024,
+          "output_tokens": 56,
+          "provider_ttft_ms": 331.5057500003604,
+          "wall_ms": 1689.0288340000552,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1686.77275,
+          "load_duration_ms": 0.699375,
+          "prompt_eval_duration_ms": 321.138,
+          "eval_duration_ms": 1358.116
+        }
+      ],
+      "ttft_ms": 852.1490419998372,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой тариф у моей организации сейчас?"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_account",
+          "arguments": {},
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 2210.1093350001975
+    },
+    "answer": "Текущий тариф вашей организации — Team. Суммарный лимит хранилища: 500 ГиБ, использовано: 480 ГиБ. Источник [storage_quota v1].",
+    "duration_ms": 2217.3514160094783
+  },
+  {
+    "index": 3,
+    "text": "Сколько дней хранится корзина на Business?",
+    "warmup": true,
+    "success": true,
+    "ttft_ms": 116.16750003304332,
+    "request_id": "5c929a44-59e6-4e45-b560-acdd2420d776",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.1120000164955854,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1873,
+      "output_tokens": 37,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1873,
+          "output_tokens": 37,
+          "provider_ttft_ms": 81.69133399951534,
+          "wall_ms": 954.2924589995891,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 951.996667,
+          "load_duration_ms": 0.695375,
+          "prompt_eval_duration_ms": 25.583,
+          "eval_duration_ms": 873.066
+        }
+      ],
+      "ttft_ms": 114.63087500032998,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Сколько дней хранится корзина на Business?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 989.4688750000569
+    },
+    "answer": "Источник [deleted_retention v2]  \nНа тарифе Business корзина хранит удалённые файлы в течение 90 дней.",
+    "duration_ms": 1001.8982500769198
+  },
+  {
+    "index": 4,
+    "text": "Доступен ли SAML SSO на Starter?",
+    "warmup": true,
+    "success": true,
+    "ttft_ms": 102.31999994721264,
+    "request_id": "0c1b101c-000b-4f04-902d-641efc7cfc67",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.636375022120774,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1845,
+      "output_tokens": 60,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1845,
+          "output_tokens": 60,
+          "provider_ttft_ms": 68.64425000003394,
+          "wall_ms": 1496.3499180003055,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1494.079542,
+          "load_duration_ms": 0.705125,
+          "prompt_eval_duration_ms": 24.023,
+          "eval_duration_ms": 1428.033
+        }
+      ],
+      "ttft_ms": 100.27512500073499,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Доступен ли SAML SSO на Starter?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 1529.822501000126
+    },
+    "answer": "Нет, SAML SSO не доступен на Starter. Доступен только на Business. Настройку выполняет администратор организации. Агент не меняет настройки провайдера идентификации. Источник [sso v1]",
+    "duration_ms": 1539.168666000478
+  },
+  {
+    "index": 1,
+    "text": "Какой максимальный размер файла на Team?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 180.87079096585512,
+    "request_id": "18bd9129-2ac0-4ebe-a0f4-d0d1953bb1d7",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 7.0895839016884565,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1925,
+      "output_tokens": 33,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1925,
+          "output_tokens": 33,
+          "provider_ttft_ms": 88.25062500000058,
+          "wall_ms": 1178.4956669998792,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1175.824416,
+          "load_duration_ms": 0.755791,
+          "prompt_eval_duration_ms": 36.956,
+          "eval_duration_ms": 1089.818
+        }
+      ],
+      "ttft_ms": 159.28162499949394,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой максимальный размер файла на Team?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 1251.5227919993777
+    },
+    "answer": "Максимальный размер одного файла на тарифе Team — 1024 МиБ. Источник [upload_limits v2].",
+    "duration_ms": 1283.8722079759464
+  },
+  {
+    "index": 3,
+    "text": "Сколько дней хранится корзина на Business?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 180.47712498810142,
+    "request_id": "2a61640b-09b7-4e4d-b8d5-792561458c56",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 7.198833045549691,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1873,
+      "output_tokens": 37,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1873,
+          "output_tokens": 37,
+          "provider_ttft_ms": 66.88841699997283,
+          "wall_ms": 1326.3981259997308,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1323.582708,
+          "load_duration_ms": 0.813125,
+          "prompt_eval_duration_ms": 36.998,
+          "eval_duration_ms": 1258.965
+        }
+      ],
+      "ttft_ms": 159.27787500004342,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Сколько дней хранится корзина на Business?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 1420.1166680004462
+    },
+    "answer": "Источник [deleted_retention v2]  \nНа тарифе Business корзина хранит удалённые файлы в течение 90 дней.",
+    "duration_ms": 1450.3317499766126
+  },
+  {
+    "index": 0,
+    "text": "Привет! Одним предложением опиши, чем ты можешь помочь.",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 1376.3290829956532,
+    "request_id": "7eff374f-751d-4b37-ad5c-66139fdca7c8",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 4.163749981671572,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1810,
+      "output_tokens": 43,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1810,
+          "output_tokens": 43,
+          "provider_ttft_ms": 99.25795900016965,
+          "wall_ms": 1581.1642090002351,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1575.591334,
+          "load_duration_ms": 0.944334,
+          "prompt_eval_duration_ms": 46.763,
+          "eval_duration_ms": 1482.459
+        }
+      ],
+      "ttft_ms": 1374.4423339994682,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Привет! Одним предложением опиши, чем ты можешь помочь."
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 2856.7685010002606
+    },
+    "answer": "Привет! Я могу помочь с поддержкой NimbusDesk, подготовкой обращений, проверкой статуса сервисов и предоставлением информации о текущем тарифе.",
+    "duration_ms": 2863.755290978588
+  },
+  {
+    "index": 4,
+    "text": "Доступен ли SAML SSO на Starter?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 868.9361249562353,
+    "request_id": "c1cab7f6-8b61-418a-a37d-8da1e0a9db74",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.7968750800937414,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1845,
+      "output_tokens": 60,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1845,
+          "output_tokens": 60,
+          "provider_ttft_ms": 84.61937500032946,
+          "wall_ms": 2072.004709000794,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2065.514958,
+          "load_duration_ms": 1.727167,
+          "prompt_eval_duration_ms": 34.836,
+          "eval_duration_ms": 1988.123
+        }
+      ],
+      "ttft_ms": 867.3901259999184,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Доступен ли SAML SSO на Starter?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 2856.1715850000837
+    },
+    "answer": "Нет, SAML SSO не доступен на Starter. Доступен только на Business. Настройку выполняет администратор организации. Агент не меняет настройки провайдера идентификации. Источник [sso v1]",
+    "duration_ms": 2866.652625030838
+  },
+  {
+    "index": 5,
+    "text": "Привет! Одним предложением опиши, чем ты можешь помочь.",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 1483.3167089382187,
+    "request_id": "0174205e-14d6-4b82-8035-4342e638ce1e",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.508666948415339,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1810,
+      "output_tokens": 43,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1810,
+          "output_tokens": 43,
+          "provider_ttft_ms": 81.34358299957967,
+          "wall_ms": 1826.3438760004647,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1823.62375,
+          "load_duration_ms": 0.845959,
+          "prompt_eval_duration_ms": 55.568,
+          "eval_duration_ms": 1744.304
+        }
+      ],
+      "ttft_ms": 1482.058749999851,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Привет! Одним предложением опиши, чем ты можешь помочь."
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3229.1301259992906
+    },
+    "answer": "Привет! Я могу помочь с поддержкой NimbusDesk, подготовкой обращений, проверкой статуса сервисов и предоставлением информации о текущем тарифе.",
+    "duration_ms": 3239.8232499836013
+  },
+  {
+    "index": 6,
+    "text": "Какой максимальный размер файла на Team?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 1921.7753340490162,
+    "request_id": "89f14ddc-f5ac-45fd-a03b-71b9faf153d3",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.2196250976994634,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1925,
+      "output_tokens": 33,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1925,
+          "output_tokens": 33,
+          "provider_ttft_ms": 101.00512499957404,
+          "wall_ms": 1184.250957999211,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1177.585458,
+          "load_duration_ms": 0.808666,
+          "prompt_eval_duration_ms": 47.147,
+          "eval_duration_ms": 1083.821
+        }
+      ],
+      "ttft_ms": 1920.070750999912,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой максимальный размер файла на Team?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3005.675710000105
+    },
+    "answer": "Максимальный размер одного файла на тарифе Team — 1024 МиБ. Источник [upload_limits v2].",
+    "duration_ms": 3016.175333992578
+  },
+  {
+    "index": 2,
+    "text": "Какой тариф у моей организации сейчас?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 4521.778416004963,
+    "request_id": "67bad260-5b90-4556-b700-002c49783356",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 33.780999947339296,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 2,
+      "input_tokens": 3926,
+      "output_tokens": 72,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1902,
+          "output_tokens": 16,
+          "provider_ttft_ms": null,
+          "wall_ms": 626.3322510003491,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 620.784708,
+          "load_duration_ms": 1.244958,
+          "prompt_eval_duration_ms": 70.675,
+          "eval_duration_ms": 501.952
+        },
+        {
+          "kind": "usage",
+          "input_tokens": 2024,
+          "output_tokens": 56,
+          "provider_ttft_ms": 403.46579200013366,
+          "wall_ms": 4556.592292999994,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 4547.269167,
+          "load_duration_ms": 0.893625,
+          "prompt_eval_duration_ms": 350.244,
+          "eval_duration_ms": 4150.487
+        }
+      ],
+      "ttft_ms": 4510.786460000418,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой тариф у моей организации сейчас?"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_account",
+          "arguments": {},
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 8666.066253000281
+    },
+    "answer": "Текущий тариф вашей организации — Team. Суммарный лимит хранилища: 500 ГиБ, использовано: 480 ГиБ. Источник [storage_quota v1].",
+    "duration_ms": 8712.997124996036
+  },
+  {
+    "index": 8,
+    "text": "Сколько дней хранится корзина на Business?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 4155.3474579704925,
+    "request_id": "9319da29-8599-43ee-a393-d54fba8729aa",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.769040991552174,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1873,
+      "output_tokens": 37,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1873,
+          "output_tokens": 37,
+          "provider_ttft_ms": 145.66191599988088,
+          "wall_ms": 1346.6260420000253,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1310.933708,
+          "load_duration_ms": 0.916791,
+          "prompt_eval_duration_ms": 35.143,
+          "eval_duration_ms": 1200.652
+        }
+      ],
+      "ttft_ms": 4154.047583999272,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Сколько дней хранится корзина на Business?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 5356.231793000006
+    },
+    "answer": "Источник [deleted_retention v2]  \nНа тарифе Business корзина хранит удалённые файлы в течение 90 дней.",
+    "duration_ms": 5366.756832925603
+  },
+  {
+    "index": 9,
+    "text": "Доступен ли SAML SSO на Starter?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2967.8018330596387,
+    "request_id": "f624b0fc-f087-4f22-a6d4-bfd05b860015",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.320750081911683,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1845,
+      "output_tokens": 60,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1845,
+          "output_tokens": 60,
+          "provider_ttft_ms": 144.84216700020625,
+          "wall_ms": 2457.882750999488,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2423.445583,
+          "load_duration_ms": 0.798375,
+          "prompt_eval_duration_ms": 35.092,
+          "eval_duration_ms": 2312.212
+        }
+      ],
+      "ttft_ms": 2966.093460000593,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Доступен ли SAML SSO на Starter?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 5280.347961000189
+    },
+    "answer": "Нет, SAML SSO не доступен на Starter. Доступен только на Business. Настройку выполняет администратор организации. Агент не меняет настройки провайдера идентификации. Источник [sso v1]",
+    "duration_ms": 5292.429749970324
+  },
+  {
+    "index": 7,
+    "text": "Какой тариф у моей организации сейчас?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 6298.276709043421,
+    "request_id": "0bc85eed-cd1a-4221-b58d-27fda0d86e3f",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.7572920080274343,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 2,
+      "input_tokens": 3926,
+      "output_tokens": 72,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1902,
+          "output_tokens": 16,
+          "provider_ttft_ms": null,
+          "wall_ms": 2828.6564179998095,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2819.697334,
+          "load_duration_ms": 0.855625,
+          "prompt_eval_duration_ms": 2273.938,
+          "eval_duration_ms": 506.01
+        },
+        {
+          "kind": "usage",
+          "input_tokens": 2024,
+          "output_tokens": 56,
+          "provider_ttft_ms": 400.5131249996339,
+          "wall_ms": 2292.9727509999793,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2287.162041,
+          "load_duration_ms": 1.230333,
+          "prompt_eval_duration_ms": 349.136,
+          "eval_duration_ms": 1891.641
+        }
+      ],
+      "ttft_ms": 6297.132960000454,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой тариф у моей организации сейчас?"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_account",
+          "arguments": {},
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 8190.593670000453
+    },
+    "answer": "Текущий тариф вашей организации — Team. Суммарный лимит хранилища: 500 ГиБ, использовано: 480 ГиБ. Источник [storage_quota v1].",
+    "duration_ms": 8202.28616707027
+  },
+  {
+    "index": 10,
+    "text": "Привет! Одним предложением опиши, чем ты можешь помочь.",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2525.4660000791773,
+    "request_id": "dafd81cd-8448-4fa8-8fe8-b652ed24cb81",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.024499979801476,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1810,
+      "output_tokens": 43,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1810,
+          "output_tokens": 43,
+          "provider_ttft_ms": 102.53004199967108,
+          "wall_ms": 1526.2405430003128,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1520.149,
+          "load_duration_ms": 1.618125,
+          "prompt_eval_duration_ms": 47.289,
+          "eval_duration_ms": 1424.286
+        }
+      ],
+      "ttft_ms": 2523.8805419994605,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Привет! Одним предложением опиши, чем ты можешь помочь."
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3950.105042999894
+    },
+    "answer": "Привет! Я могу помочь с поддержкой NimbusDesk, подготовкой обращений, проверкой статуса сервисов и предоставлением информации о текущем тарифе.",
+    "duration_ms": 3961.5081670926884
+  },
+  {
+    "index": 11,
+    "text": "Какой максимальный размер файла на Team?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2357.1558749536052,
+    "request_id": "1fc4fc99-11ca-4758-ac31-7fb01d038591",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.3792500142008066,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1925,
+      "output_tokens": 33,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1925,
+          "output_tokens": 33,
+          "provider_ttft_ms": 73.62308299980214,
+          "wall_ms": 1259.8102919992016,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1253.442458,
+          "load_duration_ms": 0.907666,
+          "prompt_eval_duration_ms": 40.073,
+          "eval_duration_ms": 1185.074
+        }
+      ],
+      "ttft_ms": 2355.889833999754,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой максимальный размер файла на Team?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3543.2109599996693
+    },
+    "answer": "Максимальный размер одного файла на тарифе Team — 1024 МиБ. Источник [upload_limits v2].",
+    "duration_ms": 3553.5900839604437
+  },
+  {
+    "index": 13,
+    "text": "Сколько дней хранится корзина на Business?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 1079.3826250592247,
+    "request_id": "3a1c853f-4fb2-4d37-8c35-90c6efac8366",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.6606660103425384,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1873,
+      "output_tokens": 37,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1873,
+          "output_tokens": 37,
+          "provider_ttft_ms": 100.73045799981628,
+          "wall_ms": 1329.6581249996962,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1322.1835,
+          "load_duration_ms": 2.016917,
+          "prompt_eval_duration_ms": 46.972,
+          "eval_duration_ms": 1228.193
+        }
+      ],
+      "ttft_ms": 1077.4741260001974,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Сколько дней хранится корзина на Business?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 2307.754917999773
+    },
+    "answer": "Источник [deleted_retention v2]  \nНа тарифе Business корзина хранит удалённые файлы в течение 90 дней.",
+    "duration_ms": 2318.3685410767794
+  },
+  {
+    "index": 14,
+    "text": "Доступен ли SAML SSO на Starter?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 991.4720830274746,
+    "request_id": "c2fe4dcc-89ab-4a58-a194-055068cbd369",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.045374993234873,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1845,
+      "output_tokens": 60,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1845,
+          "output_tokens": 60,
+          "provider_ttft_ms": 88.67016600015631,
+          "wall_ms": 2399.749292000706,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2394.505375,
+          "load_duration_ms": 0.834916,
+          "prompt_eval_duration_ms": 34.826,
+          "eval_duration_ms": 2311.847
+        }
+      ],
+      "ttft_ms": 989.9141259993485,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Доступен ли SAML SSO на Starter?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3302.6361679994807
+    },
+    "answer": "Нет, SAML SSO не доступен на Starter. Доступен только на Business. Настройку выполняет администратор организации. Агент не меняет настройки провайдера идентификации. Источник [sso v1]",
+    "duration_ms": 3313.338000094518
+  },
+  {
+    "index": 12,
+    "text": "Какой тариф у моей организации сейчас?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 3886.158667039126,
+    "request_id": "8cce1ff0-d25c-405c-8a40-b724e1757f8f",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.2853750744834542,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 2,
+      "input_tokens": 3926,
+      "output_tokens": 72,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1902,
+          "output_tokens": 16,
+          "provider_ttft_ms": null,
+          "wall_ms": 641.8199999998251,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 634.955292,
+          "load_duration_ms": 0.843333,
+          "prompt_eval_duration_ms": 62.376,
+          "eval_duration_ms": 505.973
+        },
+        {
+          "kind": "usage",
+          "input_tokens": 2024,
+          "output_tokens": 56,
+          "provider_ttft_ms": 394.16799999980867,
+          "wall_ms": 2290.060333999463,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2283.609208,
+          "load_duration_ms": 0.932,
+          "prompt_eval_duration_ms": 339.865,
+          "eval_duration_ms": 1895.731
+        }
+      ],
+      "ttft_ms": 3884.24658599979,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой тариф у моей организации сейчас?"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_account",
+          "arguments": {},
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 5781.392711999615
+    },
+    "answer": "Текущий тариф вашей организации — Team. Суммарный лимит хранилища: 500 ГиБ, использовано: 480 ГиБ. Источник [storage_quota v1].",
+    "duration_ms": 5793.969582999125
+  },
+  {
+    "index": 15,
+    "text": "Привет! Одним предложением опиши, чем ты можешь помочь.",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2481.0349580366164,
+    "request_id": "b4022566-c9f4-4aca-ac9c-dcf44b79991f",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.5835420237854123,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1810,
+      "output_tokens": 43,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1810,
+          "output_tokens": 43,
+          "provider_ttft_ms": 90.31079099986528,
+          "wall_ms": 1561.7502499999318,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1555.376667,
+          "load_duration_ms": 0.888459,
+          "prompt_eval_duration_ms": 36.555,
+          "eval_duration_ms": 1470.755
+        }
+      ],
+      "ttft_ms": 2479.9432090003393,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Привет! Одним предложением опиши, чем ты можешь помочь."
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3952.9615430001286
+    },
+    "answer": "Привет! Я могу помочь с поддержкой NimbusDesk, подготовкой обращений, проверкой статуса сервисов и предоставлением информации о текущем тарифе.",
+    "duration_ms": 3964.182041003369
+  },
+  {
+    "index": 16,
+    "text": "Какой максимальный размер файла на Team?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2387.209791922942,
+    "request_id": "58436761-8279-4104-976d-6e38dd1affe3",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.851500059477985,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1925,
+      "output_tokens": 33,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1925,
+          "output_tokens": 33,
+          "provider_ttft_ms": 106.9321660006608,
+          "wall_ms": 1245.3237500003524,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1238.468125,
+          "load_duration_ms": 0.896167,
+          "prompt_eval_duration_ms": 49.257,
+          "eval_duration_ms": 1139.548
+        }
+      ],
+      "ttft_ms": 2385.6898340000043,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой максимальный размер файла на Team?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3526.463960000001
+    },
+    "answer": "Максимальный размер одного файла на тарифе Team — 1024 МиБ. Источник [upload_limits v2].",
+    "duration_ms": 3540.8477089367807
+  },
+  {
+    "index": 18,
+    "text": "Сколько дней хранится корзина на Business?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 1345.2465829905123,
+    "request_id": "d370436f-3000-4e9e-9ca8-d1546c21eaa3",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.069999977014959,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1873,
+      "output_tokens": 37,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1873,
+          "output_tokens": 37,
+          "provider_ttft_ms": 108.4000829996512,
+          "wall_ms": 1316.6115839994745,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1307.334792,
+          "load_duration_ms": 1.176667,
+          "prompt_eval_duration_ms": 34.08,
+          "eval_duration_ms": 1208.556
+        }
+      ],
+      "ttft_ms": 1343.5334589994454,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Сколько дней хранится корзина на Business?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 2553.076000999681
+    },
+    "answer": "Источник [deleted_retention v2]  \nНа тарифе Business корзина хранит удалённые файлы в течение 90 дней.",
+    "duration_ms": 2563.3678750600666
+  },
+  {
+    "index": 19,
+    "text": "Доступен ли SAML SSO на Starter?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 732.499499921687,
+    "request_id": "20c878a6-6145-4f02-b97a-9cdfef5a781f",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.603582921437919,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1845,
+      "output_tokens": 60,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1845,
+          "output_tokens": 60,
+          "provider_ttft_ms": 107.40583300048456,
+          "wall_ms": 2426.909918000092,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2420.348709,
+          "load_duration_ms": 1.29175,
+          "prompt_eval_duration_ms": 34.076,
+          "eval_duration_ms": 2319.908
+        }
+      ],
+      "ttft_ms": 730.9599170002912,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Доступен ли SAML SSO на Starter?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3050.946792999639
+    },
+    "answer": "Нет, SAML SSO не доступен на Starter. Доступен только на Business. Настройку выполняет администратор организации. Агент не меняет настройки провайдера идентификации. Источник [sso v1]",
+    "duration_ms": 3057.622874970548
+  },
+  {
+    "index": 17,
+    "text": "Какой тариф у моей организации сейчас?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 3912.649333011359,
+    "request_id": "499405cd-3c1b-4416-9ba2-1aa6b4555050",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.998540992848575,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 2,
+      "input_tokens": 3926,
+      "output_tokens": 72,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1902,
+          "output_tokens": 16,
+          "provider_ttft_ms": null,
+          "wall_ms": 632.335792000049,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 626.851542,
+          "load_duration_ms": 1.125459,
+          "prompt_eval_duration_ms": 72.272,
+          "eval_duration_ms": 505.191
+        },
+        {
+          "kind": "usage",
+          "input_tokens": 2024,
+          "output_tokens": 56,
+          "provider_ttft_ms": 404.86637499998324,
+          "wall_ms": 2312.9259179995643,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2305.950916,
+          "load_duration_ms": 0.796208,
+          "prompt_eval_duration_ms": 350.552,
+          "eval_duration_ms": 1909.029
+        }
+      ],
+      "ttft_ms": 3910.864419000063,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой тариф у моей организации сейчас?"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_account",
+          "arguments": {},
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 5820.563336000305
+    },
+    "answer": "Текущий тариф вашей организации — Team. Суммарный лимит хранилища: 500 ГиБ, использовано: 480 ГиБ. Источник [storage_quota v1].",
+    "duration_ms": 5833.087958046235
+  },
+  {
+    "index": 20,
+    "text": "Привет! Одним предложением опиши, чем ты можешь помочь.",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2522.327792015858,
+    "request_id": "8881f084-3ae1-4d0a-b423-1fc38396d05d",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 1.8699169158935547,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1810,
+      "output_tokens": 43,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1810,
+          "output_tokens": 43,
+          "provider_ttft_ms": 106.94220900040818,
+          "wall_ms": 1575.2669180001249,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1571.825875,
+          "load_duration_ms": 0.852042,
+          "prompt_eval_duration_ms": 47.207,
+          "eval_duration_ms": 1467.929
+        }
+      ],
+      "ttft_ms": 2521.231335000266,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Привет! Одним предложением опиши, чем ты можешь помочь."
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3991.0659600000145
+    },
+    "answer": "Привет! Я могу помочь с поддержкой NimbusDesk, подготовкой обращений, проверкой статуса сервисов и предоставлением информации о текущем тарифе.",
+    "duration_ms": 4002.552833990194
+  },
+  {
+    "index": 21,
+    "text": "Какой максимальный размер файла на Team?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2398.4819590114057,
+    "request_id": "48600623-d83a-4be7-a8d4-7305e9e5d008",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.553583006374538,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1925,
+      "output_tokens": 33,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1925,
+          "output_tokens": 33,
+          "provider_ttft_ms": 93.89658400050394,
+          "wall_ms": 1283.5935840003003,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1276.084458,
+          "load_duration_ms": 1.033791,
+          "prompt_eval_duration_ms": 35.617,
+          "eval_duration_ms": 1190.348
+        }
+      ],
+      "ttft_ms": 2397.0150009999998,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой максимальный размер файла на Team?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3588.307418000113
+    },
+    "answer": "Максимальный размер одного файла на тарифе Team — 1024 МиБ. Источник [upload_limits v2].",
+    "duration_ms": 3598.1873749988154
+  },
+  {
+    "index": 23,
+    "text": "Сколько дней хранится корзина на Business?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 1097.1562920603901,
+    "request_id": "21810959-0c00-468e-841e-e194bae1939e",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.612750045955181,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1873,
+      "output_tokens": 37,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1873,
+          "output_tokens": 37,
+          "provider_ttft_ms": 103.16324999985227,
+          "wall_ms": 1362.493626000287,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1358.288625,
+          "load_duration_ms": 1.071125,
+          "prompt_eval_duration_ms": 49.215,
+          "eval_duration_ms": 1258.388
+        }
+      ],
+      "ttft_ms": 1095.466708999993,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Сколько дней хранится корзина на Business?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 2356.5988350001135
+    },
+    "answer": "Источник [deleted_retention v2]  \nНа тарифе Business корзина хранит удалённые файлы в течение 90 дней.",
+    "duration_ms": 2367.4652500776574
+  },
+  {
+    "index": 24,
+    "text": "Доступен ли SAML SSO на Starter?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 992.9406250594184,
+    "request_id": "085ee47f-1083-456a-8daf-27149af350ea",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.7396250516176224,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1845,
+      "output_tokens": 60,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1845,
+          "output_tokens": 60,
+          "provider_ttft_ms": 91.00620900062495,
+          "wall_ms": 2457.281960000728,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2451.054917,
+          "load_duration_ms": 1.013167,
+          "prompt_eval_duration_ms": 35.873,
+          "eval_duration_ms": 2366.487
+        }
+      ],
+      "ttft_ms": 991.1906669995005,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Доступен ли SAML SSO на Starter?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3359.998001999884
+    },
+    "answer": "Нет, SAML SSO не доступен на Starter. Доступен только на Business. Настройку выполняет администратор организации. Агент не меняет настройки провайдера идентификации. Источник [sso v1]",
+    "duration_ms": 3371.6782920528203
+  },
+  {
+    "index": 22,
+    "text": "Какой тариф у моей организации сейчас?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 3971.179833053611,
+    "request_id": "8fa530ee-7ff9-4dbb-8ac7-6b3aa8897bdb",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.270208020694554,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 2,
+      "input_tokens": 3926,
+      "output_tokens": 72,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1902,
+          "output_tokens": 16,
+          "provider_ttft_ms": null,
+          "wall_ms": 634.2042090000177,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 627.58725,
+          "load_duration_ms": 0.819417,
+          "prompt_eval_duration_ms": 62.138,
+          "eval_duration_ms": 518.046
+        },
+        {
+          "kind": "usage",
+          "input_tokens": 2024,
+          "output_tokens": 56,
+          "provider_ttft_ms": 401.800667000316,
+          "wall_ms": 2331.7100429994753,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2324.55975,
+          "load_duration_ms": 0.967459,
+          "prompt_eval_duration_ms": 347.821,
+          "eval_duration_ms": 1928.045
+        }
+      ],
+      "ttft_ms": 3969.5663759994204,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой тариф у моей организации сейчас?"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_account",
+          "arguments": {},
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 5901.225835999867
+    },
+    "answer": "Текущий тариф вашей организации — Team. Суммарный лимит хранилища: 500 ГиБ, использовано: 480 ГиБ. Источник [storage_quota v1].",
+    "duration_ms": 5912.845249986276
+  },
+  {
+    "index": 25,
+    "text": "Привет! Одним предложением опиши, чем ты можешь помочь.",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2537.5812499551103,
+    "request_id": "1019ab6d-40c9-4183-bf19-3c7277fa216a",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.7384168934077024,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1810,
+      "output_tokens": 43,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1810,
+          "output_tokens": 43,
+          "provider_ttft_ms": 87.7714999996897,
+          "wall_ms": 1584.7359589997723,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1577.914792,
+          "load_duration_ms": 0.885125,
+          "prompt_eval_duration_ms": 35.587,
+          "eval_duration_ms": 1496.186
+        }
+      ],
+      "ttft_ms": 2536.3115430000107,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Привет! Одним предложением опиши, чем ты можешь помочь."
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 4034.7126679998837
+    },
+    "answer": "Привет! Я могу помочь с поддержкой NimbusDesk, подготовкой обращений, проверкой статуса сервисов и предоставлением информации о текущем тарифе.",
+    "duration_ms": 4045.6144579220563
+  },
+  {
+    "index": 26,
+    "text": "Какой максимальный размер файла на Team?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 2429.0051669813693,
+    "request_id": "800ec057-c335-43c6-9856-42fb69f8f4fd",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.972042071633041,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1925,
+      "output_tokens": 33,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1925,
+          "output_tokens": 33,
+          "provider_ttft_ms": 105.95187500075554,
+          "wall_ms": 1272.3423340003137,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1266.775791,
+          "load_duration_ms": 0.9025,
+          "prompt_eval_duration_ms": 49.59,
+          "eval_duration_ms": 1167.831
+        }
+      ],
+      "ttft_ms": 2427.253042999837,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой максимальный размер файла на Team?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3594.1495429997303
+    },
+    "answer": "Максимальный размер одного файла на тарифе Team — 1024 МиБ. Источник [upload_limits v2].",
+    "duration_ms": 3604.144459008239
+  },
+  {
+    "index": 28,
+    "text": "Сколько дней хранится корзина на Business?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 1363.5380410123616,
+    "request_id": "37784e93-91d2-4e01-8619-d5f0125465ce",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 3.2050840090960264,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1873,
+      "output_tokens": 37,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1873,
+          "output_tokens": 37,
+          "provider_ttft_ms": 102.71845800070878,
+          "wall_ms": 1312.4784170004204,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1308.291042,
+          "load_duration_ms": 1.218417,
+          "prompt_eval_duration_ms": 34.735,
+          "eval_duration_ms": 1209.222
+        }
+      ],
+      "ttft_ms": 1362.0632510001087,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Сколько дней хранится корзина на Business?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 2573.449585000162
+    },
+    "answer": "Источник [deleted_retention v2]  \nНа тарифе Business корзина хранит удалённые файлы в течение 90 дней.",
+    "duration_ms": 2584.035750012845
+  },
+  {
+    "index": 29,
+    "text": "Доступен ли SAML SSO на Starter?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 737.227417062968,
+    "request_id": "62f24bc0-4d04-4e95-851f-410ec885e926",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.880792017094791,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 1,
+      "input_tokens": 1845,
+      "output_tokens": 60,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1845,
+          "output_tokens": 60,
+          "provider_ttft_ms": 102.46662499957893,
+          "wall_ms": 2409.5577919997595,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 2402.991375,
+          "load_duration_ms": 0.8565,
+          "prompt_eval_duration_ms": 34.84,
+          "eval_duration_ms": 2305.84
+        }
+      ],
+      "ttft_ms": 735.9754999997676,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Доступен ли SAML SSO на Starter?"
+          },
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 3045.034501000373
+    },
+    "answer": "Нет, SAML SSO не доступен на Starter. Доступен только на Business. Настройку выполняет администратор организации. Агент не меняет настройки провайдера идентификации. Источник [sso v1]",
+    "duration_ms": 3055.1931250374764
+  },
+  {
+    "index": 27,
+    "text": "Какой тариф у моей организации сейчас?",
+    "warmup": false,
+    "success": true,
+    "ttft_ms": 3926.3555420329794,
+    "request_id": "80dea9b3-cd7b-4540-983f-2f0cbc591ccc",
+    "state": "completed",
+    "phase": "message",
+    "duration_scope": "message",
+    "setup_http_status": 200,
+    "session_setup_ms": 2.594958059489727,
+    "http_status": 200,
+    "metrics": {
+      "llm_calls": 2,
+      "input_tokens": 3926,
+      "output_tokens": 72,
+      "llm_usage": [
+        {
+          "kind": "usage",
+          "input_tokens": 1902,
+          "output_tokens": 16,
+          "provider_ttft_ms": null,
+          "wall_ms": 645.8757919999698,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 639.467542,
+          "load_duration_ms": 1.358125,
+          "prompt_eval_duration_ms": 72.56,
+          "eval_duration_ms": 518.438999
+        },
+        {
+          "kind": "usage",
+          "input_tokens": 2024,
+          "output_tokens": 56,
+          "provider_ttft_ms": 390.0890419999996,
+          "wall_ms": 1895.2853760001744,
+          "done_reason": "stop",
+          "cost": null,
+          "cost_unavailable_reason": "Local model: no hardware/energy monetary assumptions",
+          "attempt": 0,
+          "total_duration_ms": 1889.8605,
+          "load_duration_ms": 1.285833,
+          "prompt_eval_duration_ms": 340.385,
+          "eval_duration_ms": 1506.237
+        }
+      ],
+      "ttft_ms": 3924.6044599995002,
+      "cost": null,
+      "cost_unavailable_reason": "Local model; hardware/energy not monetized",
+      "tool_log": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Какой тариф у моей организации сейчас?"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_account",
+          "arguments": {},
+          "status": "ok"
+        }
+      ],
+      "duration_ms": 5431.710668999585
+    },
+    "answer": "Текущий тариф вашей организации — Team. Суммарный лимит хранилища: 500 ГиБ, использовано: 480 ГиБ. Источник [storage_quota v1].",
+    "duration_ms": 5445.05525007844
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "project": "hw3-review-02eeqdl4",
+  "clone": "/var/folders/f6/hp6yqgyj4y55765_kglk1jdw0000gn/T/mlops-hw3-review-02eeqdl4/repo",
+  "steps": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "/Users/terekkhin/Documents/ChatGPT/Study/mlops-hw3",
+        "/var/folders/f6/hp6yqgyj4y55765_kglk1jdw0000gn/T/mlops-hw3-review-02eeqdl4/repo"
+      ],
+      "exit_code": 0,
+      "seconds": 0.33
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    {
+      "command": [
+        "/Users/terekkhin/Documents/ChatGPT/Study/mlops-hw3/.venv/bin/python",
+        "tools/manage.py",
+        "bootstrap"
+      ],
+      "exit_code": 0,
+      "seconds": 6.43
+    },
+    {
+      "command": [
+        "make",
+        "up"
+      ],
+      "exit_code": 0,
+      "seconds": 10.12
+    },
+    {
+      "command": [
+        "make",
+        "health"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11,
+      "output": ".venv/bin/python tools/manage.py health\n{\n  \"status\": \"ok\",\n  \"dependencies\": {\n    \"postgres\": \"ok\",\n    \"domain\": \"ok\",\n    \"traces\": \"ok\"\n  },\n  \"llm\": {\n    \"reachable\": true,\n    \"models_ready\": true,\n    \"models\": [\n      {\n        \"name\": \"qwen3:8b\",\n        \"digest\": \"500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41\"\n      },\n      {\n        \"name\": \"bge-m3:latest\",\n        \"digest\": \"7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab\"\n      }\n    ]\n  },\n  \"configuration\": \"baseline-v1.1\",\n  \"config_hash\": \"f72a0af0fdf70f63cf3aa8d4100d28ebcde01dd1ca26378e73ea2d03f037de30\",\n  \"source_hash\": \"fff0cac2c958306e61a9483ee8fc66d4c7ffa532dc4ba380a47367966bc662bf\",\n  \"prompt_hash\": \"8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e\"\n}\n"
+    },
+    {
+      "command": [
+        "make",
+        "seed"
+      ],
+      "exit_code": 0,
+      "seconds": 0.83,
+      "output": ".venv/bin/python tools/manage.py seed\n{\n  \"documents\": 27,\n  \"index_version\": \"22d1af14f7ad37eb6418\"\n}\n"
+    },
+    {
+      "command": [
+        "make",
+        "seed"
+      ],
+      "exit_code": 0,
+      "seconds": 0.13,
+      "output": ".venv/bin/python tools/manage.py seed\n{\n  \"documents\": 27,\n  \"index_version\": \"22d1af14f7ad37eb6418\"\n}\n"
+    },
+    {
+      "command": [
+        "make",
+        "gate"
+      ],
+      "exit_code": 0,
+      "seconds": 9.4,
+      "output": "python3 tools/validate_data.py\nOK: 27 documents; 22 current; 4 identities; 48 scenarios.\nFixture consistency only; application correctness and LLM quality are not evaluated.\n.venv/bin/python tools/manage.py test\n........................................................................ [ 74%]\n.........................                                                [100%]\n97 passed in 8.63s\n"
+    },
+    {
+      "command": [
+        "/Applications/Docker.app/Contents/Resources/bin/docker",
+        "compose",
+        "down",
+        "--volumes",
+        "--remove-orphans"
+      ],
+      "exit_code": 0,
+      "seconds": 0.98
+    }
+  ],
+  "commit": "30027bd69b8d2d4c2abeef7c8bdb7532e7a47422",
+  "success": true,
+  "compose_override_yaml": "services:\n  postgres:\n    ports: !override [\"127.0.0.1:15433:5432\"]\n  jaeger:\n    ports: !override [\"127.0.0.1:17686:16686\"]\n",
+  "environment_overrides": {
+    "COMPOSE_PROJECT_NAME": "hw3-review-02eeqdl4",
+    "COMPOSE_FILE": "/var/folders/f6/hp6yqgyj4y55765_kglk1jdw0000gn/T/mlops-hw3-review-02eeqdl4/repo/docker-compose.yml:/var/folders/f6/hp6yqgyj4y55765_kglk1jdw0000gn/T/mlops-hw3-review-02eeqdl4/review.override.yml",
+    "APP_PORT": "18083"
+  },
+  "source_verification": {
+    "application_configs_prompts_tests_match_working_tree": true,
+    "historical_raw_attempts_and_judgments_unchanged": true,
+    "checked_against_release": "7e9934d2d4c49c0132eb78c1b462384b338c18e5"
+  }
+}

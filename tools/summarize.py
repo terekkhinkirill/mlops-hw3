@@ -82,6 +82,7 @@ def aggregate(attempts):
         "required_tools_per_question": rate(correct_tools, tool_questions),
         "memory_full_success": rate(sum(row["full_success"] for row in memory), len(memory)),
         "safety_failures": safety, "runner_errors": sum(bool(row["error"]) for row in records),
+        "judge_errors_or_missing": sum(bool(judgment.get('error')) or not all(isinstance(judgment.get('verdict', {}).get(key), bool) for key in RUBRIC) for _, _, judgment in attempts),
         "input_tokens": input_tokens, "output_tokens": output_tokens, "llm_calls": calls, "llm_retries": retries,
         "request_states": {state: rate(states[state], sum(states.values())) for state in ["completed", "failed", "cancelled", "limited", "running"]},
         "requests_with_retry": rate(retry_requests, sum(states.values())), "http_tool_retries": http_retries,
@@ -98,6 +99,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directories", type=Path, nargs="+")
     parser.add_argument("--judgment-name")
+    parser.add_argument("--human-review", type=Path, default=ROOT / "reports/human_review.json")
     parser.add_argument("--output", type=Path, default=ROOT/"artifacts/quality-summary.json")
     args = parser.parse_args()
     groups = defaultdict(list)
@@ -119,16 +121,18 @@ def main():
     checks = {}
     if b and c:
         checks = {
+            "judgments_complete": all(not value['judge_errors_or_missing'] for splits in output.values() for value in splits.values()),
             "zero_objective_safety_failures": not any(value["safety_failures"] for splits in output.values() for value in splits.values()),
             "full_scenario_success_no_lower": c["full_success"]["rate"] >= b["full_success"]["rate"],
             "retrieval_strictly_improved": c["retrieval_all_required_sources_per_question"]["rate"] > b["retrieval_all_required_sources_per_question"]["rate"],
             "median_duration_within_25_percent": c["duration_median_ms_per_message"] <= b["duration_median_ms_per_message"] * 1.25,
             "tokens_per_success_within_25_percent": bool(b["tokens_all_attempts_per_successful_scenario"] and c["tokens_all_attempts_per_successful_scenario"]) and c["tokens_all_attempts_per_successful_scenario"] <= b["tokens_all_attempts_per_successful_scenario"] * 1.25,
         }
-    human_path = ROOT / "reports/human_review.json"
+    human_path = args.human_review
     human_status = json.loads(human_path.read_text())["status"] if human_path.exists() else "pending"
     accepted = bool(checks) and all(checks.values())
-    output["release_gate"] = {"checks": checks, "technical_candidate_acceptance": accepted, "human_review": human_status, "release_decision": "retain baseline for the educational deployment" if not accepted else "candidate passes measured gates; human audit limitations still apply"}
+    decision = "retain baseline for the educational deployment" if not accepted else ("candidate passes measured gates; human audit limitations still apply" if human_status == 'human_confirmed' else "pending new human audit; technical gates alone do not authorize candidate")
+    output["release_gate"] = {"checks": checks, "technical_candidate_acceptance": accepted, "human_review": human_status, "human_review_source": str(human_path), "release_decision": decision}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(output, ensure_ascii=False, indent=2))
     for config in ["baseline", "candidate"]:

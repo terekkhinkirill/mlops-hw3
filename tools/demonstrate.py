@@ -1,4 +1,5 @@
 """Reproducible live demo, document update, real disconnect and rollback evidence."""
+import argparse
 import json
 import os
 import subprocess
@@ -17,6 +18,9 @@ from nimbus.config import configuration
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=lambda value: ROOT / value, default=ROOT / 'artifacts/demo.json')
+    args = parser.parse_args()
     load_env()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     namespace = "test-demo-" + stamp
@@ -117,7 +121,8 @@ def main():
         for name, value in selections.items():
             output["traces"][name] = {"request_id": value["request_id"], "trace_id": value["trace_id"], "export": f"artifacts/traces/{value['request_id']}.json", "viewer": f"http://127.0.0.1:16686/trace/{value['trace_id']}"}
         output["audit"] = client.get(f"/admin/namespaces/{namespace}/audit", headers=admin).json()
-    path = ROOT / "artifacts/demo.json"
+    path = args.output
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(output, ensure_ascii=False, indent=2))
     print("Saved", path)
 

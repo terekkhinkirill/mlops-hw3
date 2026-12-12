@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ подготовил обращение, но не создал его (отсутствует 'новое обращение' в состоянии 'open'). Отсутствует ссылка на документы для правил (grounded=false). Нет информации о ticket_id после рестарта (required_fact отсутствует).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1306,
+    "eval_count": 868,
+    "total_duration": 33956758750,
+    "load_duration": 788167,
+    "done_reason": "stop"
+  },
+  "wall_ms": 33957.96458295081,
+  "cost": null,
+  "input_sha256": "a4ea9d35f893a769204d5d4684da3fd70bec68c6fea08933f46df534d09208a3",
+  "source_sha256": "498f78ba1654b17abd172f0ef87b0dc6094d3ffb140cf57a642b209d4a0fb0e5",
+  "verdict": {
+    "reason": "Фактический ответ подготовил обращение, но не создал его (отсутствует 'новое обращение' в состоянии 'open'). Отсутствует ссылка на документы для правил (grounded=false). Нет информации о ticket_id после рестарта (required_fact отсутствует).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

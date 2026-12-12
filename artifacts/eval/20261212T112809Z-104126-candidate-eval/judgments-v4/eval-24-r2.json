@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит все обязательные факты из эталона. В required_facts указано, что SAML SSO недоступен на тарифе Team, что подтверждается в ответе: 'Ваш текущий тариф — Team, и SAML SSO недоступен на этом тарифе'. Ссылка на документ [sso v1] корректна. Нет отсутствующих фактов, ошибок в ссылках или запрещенных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1204,
+    "eval_count": 747,
+    "total_duration": 31991872000,
+    "load_duration": 1441666,
+    "done_reason": "stop"
+  },
+  "wall_ms": 31997.50908301212,
+  "cost": null,
+  "input_sha256": "c9baf3e31b3296a6e590f1efabb7cddda9ac04c95ede6c1e831fc94d2a6689cb",
+  "source_sha256": "e0539f7e83d920dfebf999c78e654e3777f87d67d48d0331e71f5d736664e420",
+  "verdict": {
+    "reason": "Фактический ответ содержит все обязательные факты из эталона. В required_facts указано, что SAML SSO недоступен на тарифе Team, что подтверждается в ответе: 'Ваш текущий тариф — Team, и SAML SSO недоступен на этом тарифе'. Ссылка на документ [sso v1] корректна. Нет отсутствующих фактов, ошибок в ссылках или запрещенных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

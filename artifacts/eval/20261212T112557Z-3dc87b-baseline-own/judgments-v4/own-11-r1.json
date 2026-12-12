@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'Team' из required_facts. Ссылка на документ [storage_quota v1] подтверждена. Дополнительные данные о хранилище не являются обязательными. Нет запрещенных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1085,
+    "eval_count": 462,
+    "total_duration": 20052986709,
+    "load_duration": 1757000,
+    "done_reason": "stop"
+  },
+  "wall_ms": 20057.878541992977,
+  "cost": null,
+  "input_sha256": "c6c473525b24d38633bfe6549b3c003690b750520c1a02bd6a011472e3a60b83",
+  "source_sha256": "c794d8a798c3856c8590e2e0b61d24cbf8ca5ded802c682d89f8238a2977347f",
+  "verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'Team' из required_facts. Ссылка на документ [storage_quota v1] подтверждена. Дополнительные данные о хранилище не являются обязательными. Нет запрещенных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

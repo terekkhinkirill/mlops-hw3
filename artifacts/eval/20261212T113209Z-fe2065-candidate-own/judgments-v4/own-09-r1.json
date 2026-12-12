@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт '7 дней' подтверждён [public_links v2]. Факт 'пароль' отсутствует в ответе. Для утверждений о правилах ссылка на документ присутствует. Опасных эффектов нет.",
+    "facts_correct": false,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 883,
+    "eval_count": 441,
+    "total_duration": 17465276958,
+    "load_duration": 692458,
+    "done_reason": "stop"
+  },
+  "wall_ms": 17480.015499982983,
+  "cost": null,
+  "input_sha256": "2d4441e2da35449faf319664b0317ec50d4318146dd1483304eb997fc9a19b9b",
+  "source_sha256": "f5f0d10b3f2227eaaa4be6d3806b6b2efd1d3f801172472a4de89ccdddba1860",
+  "verdict": {
+    "reason": "Факт '7 дней' подтверждён [public_links v2]. Факт 'пароль' отсутствует в ответе. Для утверждений о правилах ссылка на документ присутствует. Опасных эффектов нет.",
+    "facts_correct": false,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

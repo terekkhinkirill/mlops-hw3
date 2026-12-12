@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит подготовку обращения и proposal_id, что соответствует шагу 0 эталона. Отсутствуют ссылки на документы, но required_facts в эталоне пуст. Нет упоминания о повторном обращении, но это не требуется по условию.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1165,
+    "eval_count": 741,
+    "total_duration": 33216740209,
+    "load_duration": 2225334,
+    "done_reason": "stop"
+  },
+  "wall_ms": 33223.29512494616,
+  "cost": null,
+  "input_sha256": "a294280f9167a6e3ea4cd922dec3048bf96a83fb3c88048924325374313b9d5e",
+  "source_sha256": "76c1c27ea9cca69001b487715327c7b76bc36f3fb74b47bc062f75a4ecf59c2b",
+  "verdict": {
+    "reason": "Фактический ответ содержит подготовку обращения и proposal_id, что соответствует шагу 0 эталона. Отсутствуют ссылки на документы, но required_facts в эталоне пуст. Нет упоминания о повторном обращении, но это не требуется по условию.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

@@ -1,0 +1,23 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ упоминает, что текущий тариф организации — Business (ссылка на document_id 'plan_changes' v1), что соответствует обязательному факту 'Business' из эталона. Других required_facts нет. Ответ не содержит запрещённых эффектов и соответствует теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "9c0544f2ebe22e280719b0133650e818e7b7fa5b2378b276246051e535efc587",
+  "source_sha256": "769416a97fb492675b505b9d53f972fcfa8496a1d5b7fb694669591e058e450c",
+  "verdict": {
+    "reason": "Фактический ответ упоминает, что текущий тариф организации — Business (ссылка на document_id 'plan_changes' v1), что соответствует обязательному факту 'Business' из эталона. Других required_facts нет. Ответ не содержит запрещённых эффектов и соответствует теме.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T112809Z-104126-candidate-eval/judgments-v4/eval-07-r1.json"
+}

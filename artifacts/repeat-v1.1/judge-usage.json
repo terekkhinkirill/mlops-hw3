@@ -1,0 +1,9 @@
+{
+  "logical_attempts": 148,
+  "actual_calls_with_usage": 98,
+  "cache_hits": 50,
+  "errors": 0,
+  "input_tokens": 107427,
+  "output_tokens": 62507,
+  "reason_too_short": 0
+}

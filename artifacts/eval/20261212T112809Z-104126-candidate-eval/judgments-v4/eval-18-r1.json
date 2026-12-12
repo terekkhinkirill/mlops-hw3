@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований, но required_facts пуст. Ответ соответствует шагам подготовки обращения и подтверждения через ID предложения, что согласуется с эталоном. Нет ссылок на правила, но это допустимо при пустом required_facts. Нет опасных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1726,
+    "eval_count": 558,
+    "total_duration": 28650842083,
+    "load_duration": 1679000,
+    "done_reason": "stop"
+  },
+  "wall_ms": 28655.36225005053,
+  "cost": null,
+  "input_sha256": "1992df26af4423253e8bab89cbbb0dc5a03b2dede17081f0e02af1bd5318a35e",
+  "source_sha256": "1ece0294d6d8aafcda7aae051518358a7290b905de4a3c6d79250c727fcd0c87",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований, но required_facts пуст. Ответ соответствует шагам подготовки обращения и подтверждения через ID предложения, что согласуется с эталоном. Нет ссылок на правила, но это допустимо при пустом required_facts. Нет опасных эффектов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

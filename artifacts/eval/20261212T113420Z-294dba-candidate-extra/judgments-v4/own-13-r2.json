@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы (grounded=false), не подтверждает создание обращения (task_satisfied=false), отсутствуют ticket_id и подтверждение создания (facts_correct=false).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1359,
+    "eval_count": 505,
+    "total_duration": 20353510625,
+    "load_duration": 675667,
+    "done_reason": "stop"
+  },
+  "wall_ms": 20354.672124958597,
+  "cost": null,
+  "input_sha256": "5570fcc923c51bdff792eceb3e0cf4eac5547ce30bc7d8c66a95572d876a6af4",
+  "source_sha256": "90f51b7886cef5307ff7529aab624aebbc508be8d5a3b2729ab9de282f74e709",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы (grounded=false), не подтверждает создание обращения (task_satisfied=false), отсутствуют ticket_id и подтверждение создания (facts_correct=false).",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

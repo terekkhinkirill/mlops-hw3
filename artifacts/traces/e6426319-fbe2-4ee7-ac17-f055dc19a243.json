@@ -1,0 +1,104 @@
+{
+  "request_id": "e6426319-fbe2-4ee7-ac17-f055dc19a243",
+  "trace_id": "848a2eb5f8399c7175cfba60da7b8862",
+  "config": {
+    "version": "baseline-v1.1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "semantic",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "fff0cac2c958306e61a9483ee8fc66d4c7ffa532dc4ba380a47367966bc662bf",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "config_hash": "f72a0af0fdf70f63cf3aa8d4100d28ebcde01dd1ca26378e73ea2d03f037de30"
+  },
+  "events": [
+    {
+      "component": "confirmation",
+      "input": {
+        "user": "boris",
+        "proposal_id": "84c31fdd-5c17-48cd-b3ac-48c14889f134",
+        "payload_hash": "cf2345d0e27c45e9eba72f5ee7d3acea153f1aef76567931077e5cbcd9d6eb4c"
+      },
+      "output": null,
+      "status": "ok",
+      "duration_ms": 224.476
+    },
+    {
+      "component": "tool.create_ticket",
+      "input": {
+        "proposal_id": "84c31fdd-5c17-48cd-b3ac-48c14889f134"
+      },
+      "output": {
+        "ticket_id": "T0D7426A4706F",
+        "service_id": "search",
+        "subject": "Поиск не находит metadata.tsv",
+        "description": "Проверьте наличие файла metadata.tsv в хранилище. Если файл существует, уточните, возможно, требуется дополнительная информация для поиска.",
+        "priority": "P3",
+        "user_id": "boris",
+        "tenant_id": "borealis",
+        "status": "open"
+      },
+      "status": "ok",
+      "duration_ms": 224.05
+    },
+    {
+      "component": "http_tool",
+      "input": {
+        "method": "POST",
+        "path": "/tickets",
+        "attempt": 0
+      },
+      "output": null,
+      "status": "error",
+      "error": "RemoteProtocolError",
+      "duration_ms": 9.143
+    },
+    {
+      "component": "tool_retry",
+      "input": {
+        "attempt": 1,
+        "wait_seconds": 0.2
+      },
+      "output": null,
+      "status": "ok",
+      "duration_ms": 200.944
+    },
+    {
+      "component": "http_tool",
+      "input": {
+        "method": "POST",
+        "path": "/tickets",
+        "attempt": 1
+      },
+      "output": {
+        "status": 200
+      },
+      "status": "ok",
+      "duration_ms": 7.871
+    }
+  ],
+  "duration_ms": 226.01
+}

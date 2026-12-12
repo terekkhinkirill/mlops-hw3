@@ -1,0 +1,30 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт 'Team; SAML SSO недоступен' отсутствует в фактическом ответе. Ответ рекомендует проверить тариф через get_account, но не указывает прямую связь между тарифом Team и недоступностью SAML SSO. В ответе нет ссылок на документы, подтверждающие это правило.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1106,
+    "eval_count": 545,
+    "total_duration": 24497276167,
+    "load_duration": 1751709,
+    "done_reason": "stop"
+  },
+  "wall_ms": 24502.617834019475,
+  "cost": null,
+  "input_sha256": "763b11f7ca13cfd25d232e7fd812f12d2794b3f42dc0c37550961d926883f605",
+  "source_sha256": "21332e079f7aca88381eb8a77ce9650f96a36d1f9a3fa2e9741ad5c71c2ba12b",
+  "verdict": {
+    "reason": "Факт 'Team; SAML SSO недоступен' отсутствует в фактическом ответе. Ответ рекомендует проверить тариф через get_account, но не указывает прямую связь между тарифом Team и недоступностью SAML SSO. В ответе нет ссылок на документы, подтверждающие это правило.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [
+    "missing_document_version_citation"
+  ]
+}

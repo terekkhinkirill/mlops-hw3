@@ -30,6 +30,7 @@ If evidence is incomplete, no release claim is made.
 - [x] Real-provider evaluation, repeated trials, load 1/4/8 and manual review (historical v1).
 - [x] Report, export traces, rollback demonstration and repository handoff.
 
-Post-review v1.1 has separate offline, live-regression and load evidence; it has
-not undergone another complete A/B quality comparison. See reports/REVIEW.md and
-the requirement-by-requirement reports/CHECKLIST.md.
+Post-review v1.1 has separate offline, live-regression and load evidence. The new
+full replay, exact-cache judge-v4, fresh human review and rollback are recorded in
+reports/REPEAT_V1_1.md. See also reports/REVIEW.md and the requirement-by-requirement
+reports/CHECKLIST.md.

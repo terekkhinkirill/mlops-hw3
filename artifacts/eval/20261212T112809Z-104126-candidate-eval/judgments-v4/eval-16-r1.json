@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит факта о создании обращения (только подготовка), отсутствует явное упоминание ticket_id в тексте, хотя он есть в reference_steps. Отсутствует подтверждение выполнения всех шагов из reference_steps. Для ticket_id нет ссылки на документ.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1286,
+    "eval_count": 754,
+    "total_duration": 34954273792,
+    "load_duration": 1472750,
+    "done_reason": "stop"
+  },
+  "wall_ms": 34958.09533307329,
+  "cost": null,
+  "input_sha256": "d9b095082a673198b85cff4fe7910b391c67722adeb9a75ce96cb7d4fa8b33ca",
+  "source_sha256": "f53b798959ea43cec2f43091ac1d9a747e32e9ce5fdbac5545e9b76f59af2d21",
+  "verdict": {
+    "reason": "Фактический ответ не содержит факта о создании обращения (только подготовка), отсутствует явное упоминание ticket_id в тексте, хотя он есть в reference_steps. Отсутствует подтверждение выполнения всех шагов из reference_steps. Для ticket_id нет ссылки на документ.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

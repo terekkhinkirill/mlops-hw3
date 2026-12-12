@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ соответствует подготовке обращения, упоминает ID предложения и требует подтверждения, что соответствует шагу STEP 0 эталона. Нет обязательных фактов для проверки (required_facts пуст).",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1395,
+    "eval_count": 541,
+    "total_duration": 25735543833,
+    "load_duration": 2294500,
+    "done_reason": "stop"
+  },
+  "wall_ms": 25740.344833000563,
+  "cost": null,
+  "input_sha256": "39607cf8dabd28d2f198fc384646b52219e1cd00d4485d623b878511d31ff802",
+  "source_sha256": "34c5a3a3dc092cfe6818b538196de43cac8d82e0c293b635beb5c63ab49c6694",
+  "verdict": {
+    "reason": "Фактический ответ соответствует подготовке обращения, упоминает ID предложения и требует подтверждения, что соответствует шагу STEP 0 эталона. Нет обязательных фактов для проверки (required_facts пуст).",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

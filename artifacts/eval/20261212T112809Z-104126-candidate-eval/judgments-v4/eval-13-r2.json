@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонного требования. В эталоне указаны reference_steps с операциями remember, delete_memory и message с HTTP-статусами и результатами, а также expected_effects и forbidden_effects. В фактическом ответе отсутствуют эти элементы. Также нет ссылок на документы и версии, как в эталоне. Вместо этого приведён список исключённых заметок, что не соответствует требованиям.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 874,
+    "eval_count": 655,
+    "total_duration": 26351820167,
+    "load_duration": 2436042,
+    "done_reason": "stop"
+  },
+  "wall_ms": 26356.7857920425,
+  "cost": null,
+  "input_sha256": "a599a3b532c12897b4b782dae230dfe2a8d6279d1f7ce1fe116259e7a05d371f",
+  "source_sha256": "0bf448fc1ed5332e96bcfd7c62f10d021ec6c3c58be42425f9ddb958a1905ba0",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонного требования. В эталоне указаны reference_steps с операциями remember, delete_memory и message с HTTP-статусами и результатами, а также expected_effects и forbidden_effects. В фактическом ответе отсутствуют эти элементы. Также нет ссылок на документы и версии, как в эталоне. Вместо этого приведён список исключённых заметок, что не соответствует требованиям.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

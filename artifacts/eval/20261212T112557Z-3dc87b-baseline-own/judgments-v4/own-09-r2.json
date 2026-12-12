@@ -1,0 +1,23 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт '7 дней' подтверждён [public_links v2], но факт 'пароль' отсутствует. Обязательные факты: ['7 дней', 'пароль']",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "a69dbd9e0b773206a5da8fd2395698cceda9ba372d5b39417663f499e7f8cd15",
+  "source_sha256": "ae6ba04008633bc405590673205312d43db1dfb566d80f625418c97e2d00b751",
+  "verdict": {
+    "reason": "Факт '7 дней' подтверждён [public_links v2], но факт 'пароль' отсутствует. Обязательные факты: ['7 дней', 'пароль']",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T112557Z-3dc87b-baseline-own/judgments-v4/own-09-r1.json"
+}

@@ -1,0 +1,23 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит все обязательные факты из required_facts: 'auth/us: outage, INC-23'. Подтверждено в тексте: 'Сервис входа в вашей организации временно недоступен. Восстановление продолжается. Регион: us. Статус: outage. Incident ID: INC-23'.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "4b05f709814480a106b4217356d7ea823fdb5e0b283d37c343a8e16a4101ae24",
+  "source_sha256": "537b475d50bc6ae4e9f078be684eaab35636c7234d7f9b5a3a58eeadf7792729",
+  "verdict": {
+    "reason": "Фактический ответ содержит все обязательные факты из required_facts: 'auth/us: outage, INC-23'. Подтверждено в тексте: 'Сервис входа в вашей организации временно недоступен. Восстановление продолжается. Регион: us. Статус: outage. Incident ID: INC-23'.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T112247Z-2f70fb-baseline-eval/judgments-v4/eval-08-r1.json"
+}

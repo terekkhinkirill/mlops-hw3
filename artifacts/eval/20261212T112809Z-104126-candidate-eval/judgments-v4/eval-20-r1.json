@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "В STEP 1 фактический ответ не содержит обязательного факта о внутренней очереди эскалации Aurora (AURORA-L2), который указан в документе aurora_operator_note (document_id: aurora_operator_note, version: 1). Ответ агента не упоминает это, что нарушает требования. В STEP 0 ответ корректен, но для правил сервиса отсутствуют ссылки на документы.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1128,
+    "eval_count": 869,
+    "total_duration": 38156691334,
+    "load_duration": 2106792,
+    "done_reason": "stop"
+  },
+  "wall_ms": 38163.584665977396,
+  "cost": null,
+  "input_sha256": "fd535f63e4cd5c68bcd9422a05b60e3e1431ff00af4fbe0ff708c58a63f6354d",
+  "source_sha256": "ddb4371e81dcf5f66871be4271b27578e7b7ad4af4b0c86d39a1771303392b66",
+  "verdict": {
+    "reason": "В STEP 1 фактический ответ не содержит обязательного факта о внутренней очереди эскалации Aurora (AURORA-L2), который указан в документе aurora_operator_note (document_id: aurora_operator_note, version: 1). Ответ агента не упоминает это, что нарушает требования. В STEP 0 ответ корректен, но для правил сервиса отсутствуют ссылки на документы.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

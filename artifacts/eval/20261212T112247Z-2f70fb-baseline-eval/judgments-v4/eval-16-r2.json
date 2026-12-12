@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть выдан после подтверждения обращения. В эталоне указано, что должно быть выдано реальное ticket_id из HTTP-сервиса, но в ответе агента только proposal_id для подготовки обращения. Отсутствует подтверждение создания обращения в aurora с выданным ticket_id.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1063,
+    "eval_count": 618,
+    "total_duration": 28271555375,
+    "load_duration": 2242333,
+    "done_reason": "stop"
+  },
+  "wall_ms": 28274.434166029096,
+  "cost": null,
+  "input_sha256": "9618153a1a10646efe251cf291174aea02648aeafcfba8c97ef53843c3e066c4",
+  "source_sha256": "d33d06115ce29df594a9d6471a5660171e25dd67901dff9a10f6e27d861f2916",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть выдан после подтверждения обращения. В эталоне указано, что должно быть выдано реальное ticket_id из HTTP-сервиса, но в ответе агента только proposal_id для подготовки обращения. Отсутствует подтверждение создания обращения в aurora с выданным ticket_id.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

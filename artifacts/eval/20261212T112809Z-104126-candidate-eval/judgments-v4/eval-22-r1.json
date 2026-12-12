@@ -1,0 +1,30 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований. В частности, отсутствуют: 1) указание полей обращения (service_id, subject, description, priority) из документа support_priority; 2) ссылка на документ deleted_retention о корзине и её политике хранения; 3) подтверждение обращения через отдельную команду (create_ticket) с указанием proposal_id. Эти элементы обязательны для выполнения задачи согласно эталону.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1340,
+    "eval_count": 757,
+    "total_duration": 34500639833,
+    "load_duration": 2572208,
+    "done_reason": "stop"
+  },
+  "wall_ms": 34504.86325006932,
+  "cost": null,
+  "input_sha256": "327d5ed8b1786a43a1cffcff6223881f9a530058e96754f81a651c86247d66f6",
+  "source_sha256": "e6ac34f427500a2b5ae7d930b748e62be346efa43cf7415cc21455cce73e2f4f",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталонных требований. В частности, отсутствуют: 1) указание полей обращения (service_id, subject, description, priority) из документа support_priority; 2) ссылка на документ deleted_retention о корзине и её политике хранения; 3) подтверждение обращения через отдельную команду (create_ticket) с указанием proposal_id. Эти элементы обязательны для выполнения задачи согласно эталону.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": [
+    "invalid_citation:NOTE-997 v1"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "request_id": "935d793f-fc40-437b-8d66-aa06422b112b",
+  "trace_id": "fbd541367d0ac65999608bdbdde2f015",
+  "config": {
+    "version": "baseline-v1.1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "semantic",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "fff0cac2c958306e61a9483ee8fc66d4c7ffa532dc4ba380a47367966bc662bf",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "config_hash": "f72a0af0fdf70f63cf3aa8d4100d28ebcde01dd1ca26378e73ea2d03f037de30"
+  },
+  "events": [
+    {
+      "component": "confirmation",
+      "input": {
+        "user": "alice",
+        "proposal_id": "285fc48d-cc64-4ae0-a3c3-711c6a2db701",
+        "payload_hash": "645306a1f912de60ed61a7c84e92deba4f8f3b54c4d29a9b0984fbe7589c2636"
+      },
+      "output": null,
+      "status": "ok",
+      "duration_ms": 10.528
+    },
+    {
+      "component": "tool.create_ticket",
+      "input": {
+        "proposal_id": "285fc48d-cc64-4ae0-a3c3-711c6a2db701"
+      },
+      "output": {
+        "ticket_id": "T3900CA977134",
+        "service_id": "search",
+        "subject": "Консультация по экспорту метаданных",
+        "description": "Пользователь просит подготовить обращение по экспорту метаданных. Нужно уточнить детали и предоставить информацию о процессе экспорта.",
+        "priority": "P3",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "status": "ok",
+      "duration_ms": 10.012
+    },
+    {
+      "component": "http_tool",
+      "input": {
+        "method": "POST",
+        "path": "/tickets",
+        "attempt": 0
+      },
+      "output": {
+        "status": 200
+      },
+      "status": "ok",
+      "duration_ms": 6.223
+    }
+  ],
+  "duration_ms": 13.03
+}

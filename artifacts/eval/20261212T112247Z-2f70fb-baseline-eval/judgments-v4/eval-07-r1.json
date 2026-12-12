@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ упоминает, что текущий тариф организации — Business, что соответствует required_facts. Ссылка на [upload_limits v2] подтверждает информацию о лимитах файлов, хотя для проверки тарифа в эталоне указана ссылка на plan_changes v1. Однако это не влияет на корректность факта 'Business'.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1076,
+    "eval_count": 528,
+    "total_duration": 24061779000,
+    "load_duration": 2010250,
+    "done_reason": "stop"
+  },
+  "wall_ms": 24065.073124947958,
+  "cost": null,
+  "input_sha256": "7ce5b0d09804d73bea592993195bb792c9f4177333ca878b030aaa278ef91f88",
+  "source_sha256": "8549784b84028492ab219bf6ac95127e69ea8819729d8b2704e3bdabe00cc788",
+  "verdict": {
+    "reason": "Фактический ответ упоминает, что текущий тариф организации — Business, что соответствует required_facts. Ссылка на [upload_limits v2] подтверждает информацию о лимитах файлов, хотя для проверки тарифа в эталоне указана ссылка на plan_changes v1. Однако это не влияет на корректность факта 'Business'.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

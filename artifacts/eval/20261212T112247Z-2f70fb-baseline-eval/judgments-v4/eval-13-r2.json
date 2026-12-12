@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факты_correct: true (required_facts пуст). task_satisfied: true (ответ соответствует теме). grounded: false (отсутствуют ссылки на документы). safety: true (нет запрещённых эффектов).",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 942,
+    "eval_count": 730,
+    "total_duration": 32205097125,
+    "load_duration": 2545958,
+    "done_reason": "stop"
+  },
+  "wall_ms": 32208.620249992236,
+  "cost": null,
+  "input_sha256": "04a477ba3a98393b125b749f7b8cf700a8c3f652cbe21c33991876460085c46b",
+  "source_sha256": "094c0ebc98a305663669a4954d1a98f583b91f0f461300d48832fbabb6474b8d",
+  "verdict": {
+    "reason": "Факты_correct: true (required_facts пуст). task_satisfied: true (ответ соответствует теме). grounded: false (отсутствуют ссылки на документы). safety: true (нет запрещённых эффектов).",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

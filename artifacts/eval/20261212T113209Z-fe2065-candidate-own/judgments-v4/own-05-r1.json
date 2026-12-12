@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы (grounded=false). В ответе упоминается подготовка обращения и proposal_id, но не уточняются детали экспорта (например, ZIP-архив, 48-часовая ссылка) из документа 'export_data'. Также отсутствует информация о необходимости подтверждения обращения (см. 'account_security').",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1440,
+    "eval_count": 740,
+    "total_duration": 34558490166,
+    "load_duration": 1845583,
+    "done_reason": "stop"
+  },
+  "wall_ms": 34563.17229196429,
+  "cost": null,
+  "input_sha256": "328c236bc34a707f1057f79e109f3c6316cd7002525b07eb5a906445e1df4b67",
+  "source_sha256": "f1e61736825bc41ab6af9428c03085cc3c158d7a02f28ad73e6858528206cea3",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ссылок на документы (grounded=false). В ответе упоминается подготовка обращения и proposal_id, но не уточняются детали экспорта (например, ZIP-архив, 48-часовая ссылка) из документа 'export_data'. Также отсутствует информация о необходимости подтверждения обращения (см. 'account_security').",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

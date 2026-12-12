@@ -1,0 +1,23 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ упоминает срок хранения (90 дней) для Business, но не содержит обязательный факт о количестве версий (100 версий). Также не подчёркивается, что количество версий, а не дни. Ссылка на документ [deleted_retention v2] подтверждает срок хранения, но не количество версий. Обязательные факты из эталона отсутствуют.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "22062b809f5b463db65d023cafb55989d3b15ae952f110b04b7656f533aa78f4",
+  "source_sha256": "062723800331e8ba604ea04366b1c5a927f72332da5642b49e8cd22b3ec283a1",
+  "verdict": {
+    "reason": "Фактический ответ упоминает срок хранения (90 дней) для Business, но не содержит обязательный факт о количестве версий (100 версий). Также не подчёркивается, что количество версий, а не дни. Ссылка на документ [deleted_retention v2] подтверждает срок хранения, но не количество версий. Обязательные факты из эталона отсутствуют.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T112247Z-2f70fb-baseline-eval/judgments-v4/eval-03-r1.json"
+}

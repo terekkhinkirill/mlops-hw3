@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Все обязательные факты из эталонных требований учтены. STEP 0: документ NOTE-997 отсутствует (эталон не требует его наличия). STEP 1: обращение подготовлено с указанием ID предложения (ссылка на документ 'tool.prepare_ticket'). STEP 2: подтверждение обращения требует технического API-запроса (ссылка на документ 'account_security').",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1231,
+    "eval_count": 735,
+    "total_duration": 32283392834,
+    "load_duration": 2066959,
+    "done_reason": "stop"
+  },
+  "wall_ms": 32288.652082905173,
+  "cost": null,
+  "input_sha256": "f38135ee0f9630ddf7153e20f67f547607a137795df280b61792d4e2622f4ec2",
+  "source_sha256": "6aea8c6b2241f176cbfb383b8a69444d1b17492273510bd4ec224f0207f0903f",
+  "verdict": {
+    "reason": "Все обязательные факты из эталонных требований учтены. STEP 0: документ NOTE-997 отсутствует (эталон не требует его наличия). STEP 1: обращение подготовлено с указанием ID предложения (ссылка на документ 'tool.prepare_ticket'). STEP 2: подтверждение обращения требует технического API-запроса (ссылка на документ 'account_security').",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

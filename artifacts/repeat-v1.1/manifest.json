@@ -1,0 +1,248 @@
+{
+  "frozen_at": "2026-12-12T11:22:47.462697+00:00",
+  "status": "measurements_completed",
+  "code_commit": "54d092018d0f359a476d93a7c603aeedb1d2dc67",
+  "baseline": {
+    "version": "baseline-v1.1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "semantic",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "fff0cac2c958306e61a9483ee8fc66d4c7ffa532dc4ba380a47367966bc662bf",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "config_hash": "f72a0af0fdf70f63cf3aa8d4100d28ebcde01dd1ca26378e73ea2d03f037de30"
+  },
+  "candidate": {
+    "version": "candidate-v1.1",
+    "model": "qwen3:8b",
+    "embedding_model": "bge-m3",
+    "embedding_dimensions": 1024,
+    "retrieval": "hybrid",
+    "top_k": 3,
+    "memory_k": 4,
+    "chunk_chars": 600,
+    "chunk_overlap": 100,
+    "context_chars": 10000,
+    "history_chars": 2400,
+    "max_input_chars": 4000,
+    "max_input_bytes_per_call": 32000,
+    "max_llm_calls": 5,
+    "max_tool_calls": 8,
+    "max_same_tool_calls": 2,
+    "max_output_tokens": 640,
+    "max_total_output_tokens": 1800,
+    "request_timeout_seconds": 180,
+    "provider_timeout_seconds": 60,
+    "max_retries": 2,
+    "max_parallel_requests": 8,
+    "max_parallel_llm": 2,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false,
+    "prompt_version": "support-v1",
+    "source_hash": "fff0cac2c958306e61a9483ee8fc66d4c7ffa532dc4ba380a47367966bc662bf",
+    "prompt_hash": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "config_hash": "6c4fc05826bac333c18e662ea0f65609c361deb4fe25838b3f84d4f4df4c7a59"
+  },
+  "files": {
+    "configs/baseline.json": "0023e1641f8af8ebdb4a580e30d0c7810514be92c01673b358fc3fca5297f77a",
+    "configs/candidate.json": "92955753cce4541bf064a694e91bcc9d411843b8c0c790df83b2345f22e17808",
+    "data/cases_dev.jsonl": "2bae653f0f158b26db11751da4c0508afe155ae873537051cefcbb7a464307ef",
+    "data/cases_eval.jsonl": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+    "data/cases_extra.jsonl": "420d5df79acd600cc6a66f979e43c4b98849404a5c16f16c34e2f6a22dd37a49",
+    "data/cases_own.jsonl": "0f01211e6408b91df265e71577a7fd1504d512f836fb109b041e68529d3188cc",
+    "data/knowledge.jsonl": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "data/service_state.json": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "nimbus/__init__.py": "d5681a147918ec767eafc7aa7695a7d33e71d96e015f30ca54f9955f779b272f",
+    "nimbus/agent.py": "474eb0ac9126abe1be8ff200ef28f3f34c39092678978bb94776bb4acbc1e8fb",
+    "nimbus/api.py": "c7f3c02076e707ec3990f36097aaa1e22991bf04b3fb0b8a2a08139c67552fa2",
+    "nimbus/auth.py": "019fe345493871fddfa01129f51e39b0a3f9e7304b480631052fee33a4681b61",
+    "nimbus/config.py": "d149af78d7afa7b945f0b2e1cd9b1547293596f747c77e754c3f6b890b45641e",
+    "nimbus/contracts.py": "9a9192956ecef63c32b42c15c4ba2e6f51ab29b044f20e99fb5494d1d4052319",
+    "nimbus/db.py": "008bb029772eed6164bda8d936b1991ce595dfba54a6d6e0bf7f2fb8e8ceeccb",
+    "nimbus/domain.py": "a2b3818c655b3bc8b3c42900e315b2dfb593a19386118f20f0069558c636d5fe",
+    "nimbus/provider.py": "b14a6bb38530019efef7a98d4d39dae03ceaf3f34e832eef36b4371ae991e977",
+    "nimbus/retrieval.py": "2dcb1925b8a8f9ba29d8ac900c417bed8eb9842532916b185d3b35f0bb7e03a5",
+    "nimbus/schema.sql": "115054d12cf3eeeeff3ed047e1f81f63f16a0e04423a84c05ce3f7d09fb0522e",
+    "nimbus/tools.py": "123295eff427cbba1c3dab0a3242c5f892ca040fe27f5bf0074a4bd4ee2fe1db",
+    "nimbus/tracing.py": "53e2be51d8ec2ae20eaaaa52a4fba80d7c4c9528273392b5f956d31edfeffd21",
+    "prompts/judge-v1.txt": "90e6da705ff839f4fcbff389c642e06468956e87d9add5cc81cf74fc4591b683",
+    "prompts/judge-v3.txt": "9de634323eb4c73a0f8c5ae33126ebea77caa7f019c80e34c6aa381b2246f98e",
+    "prompts/support-v1.txt": "8651a7f7ba58de93565c5b73c464e0b5ef855da88e3e26778b21453a5fa7265e",
+    "requirements.lock": "3677c357cfaf9a16184b0df136bbd6a84d9813ed556e3ad6f2af2da45a4f2e66",
+    "tools/demonstrate.py": "61d44de7352a4ca886b9b070da734885f422714d0c140332744c25010f4000d8",
+    "tools/evaluate.py": "a852942d55d08c6f2cab7dac7ef8099874aed15f8f9593e8468ccd4688d24501",
+    "tools/judge.py": "70212465fc1ddbeb19874f63509ab6ab8f3c5101b7d87d695b98e07ee2bbe2f9",
+    "tools/repeat_experiment.py": "fc57efa3e251d6c9da7d34af3a8574179868d4c227044356c78868e04d75961a",
+    "tools/summarize.py": "3cd6da07f4f159ccae09fab8fe66a68512ccd1c59e1a06a4969b27cd3d1925e1"
+  },
+  "protocol": "Same 24 eval + 12 own + 1 extra, twice/config; sequential baseline then candidate. Judge-v4 exact IDs, same judge-v3 rubric. No agent tuning during run. New human review required.",
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.10"
+  },
+  "steps": [
+    {
+      "command": [
+        "tools/evaluate.py",
+        "--config",
+        "baseline",
+        "--split",
+        "eval",
+        "--repeats",
+        "2"
+      ],
+      "started_at": "2026-12-12T11:22:47.479472+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-12-12T11:25:57.224718+00:00"
+    },
+    {
+      "command": [
+        "tools/evaluate.py",
+        "--config",
+        "baseline",
+        "--split",
+        "own",
+        "--repeats",
+        "2"
+      ],
+      "started_at": "2026-12-12T11:25:57.228469+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:27:54.405875+00:00"
+    },
+    {
+      "command": [
+        "tools/evaluate.py",
+        "--config",
+        "baseline",
+        "--split",
+        "extra",
+        "--repeats",
+        "2"
+      ],
+      "started_at": "2026-12-12T11:27:54.409343+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:28:09.552757+00:00"
+    },
+    {
+      "command": [
+        "tools/evaluate.py",
+        "--config",
+        "candidate",
+        "--split",
+        "eval",
+        "--repeats",
+        "2"
+      ],
+      "started_at": "2026-12-12T11:28:09.556952+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:32:09.000981+00:00"
+    },
+    {
+      "command": [
+        "tools/evaluate.py",
+        "--config",
+        "candidate",
+        "--split",
+        "own",
+        "--repeats",
+        "2"
+      ],
+      "started_at": "2026-12-12T11:32:09.011146+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:34:20.097580+00:00"
+    },
+    {
+      "command": [
+        "tools/evaluate.py",
+        "--config",
+        "candidate",
+        "--split",
+        "extra",
+        "--repeats",
+        "2"
+      ],
+      "started_at": "2026-12-12T11:34:20.106314+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:34:44.327658+00:00"
+    },
+    {
+      "command": [
+        "tools/demonstrate.py",
+        "--output",
+        "artifacts/repeat-v1.1/demo.json"
+      ],
+      "started_at": "2026-12-12T11:34:44.334679+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:35:28.641764+00:00"
+    },
+    {
+      "command": [
+        "tools/judge.py",
+        "artifacts/eval/20261212T112247Z-2f70fb-baseline-eval",
+        "artifacts/eval/20261212T112557Z-3dc87b-baseline-own",
+        "artifacts/eval/20261212T112754Z-91de71-baseline-extra",
+        "artifacts/eval/20261212T112809Z-104126-candidate-eval",
+        "artifacts/eval/20261212T113209Z-fe2065-candidate-own",
+        "artifacts/eval/20261212T113420Z-294dba-candidate-extra"
+      ],
+      "started_at": "2026-12-12T11:35:28.648894+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:58:38.762457+00:00"
+    },
+    {
+      "command": [
+        "tools/summarize.py",
+        "--judgment-name",
+        "judgments-v4",
+        "--human-review",
+        "reports/repeat-v1.1/human_review.json",
+        "--output",
+        "artifacts/repeat-v1.1/quality-summary.json",
+        "artifacts/eval/20261212T112247Z-2f70fb-baseline-eval",
+        "artifacts/eval/20261212T112557Z-3dc87b-baseline-own",
+        "artifacts/eval/20261212T112754Z-91de71-baseline-extra",
+        "artifacts/eval/20261212T112809Z-104126-candidate-eval",
+        "artifacts/eval/20261212T113209Z-fe2065-candidate-own",
+        "artifacts/eval/20261212T113420Z-294dba-candidate-extra"
+      ],
+      "started_at": "2026-12-12T11:58:38.768802+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T11:58:39.054558+00:00"
+    }
+  ],
+  "runs": [
+    "artifacts/eval/20261212T112247Z-2f70fb-baseline-eval",
+    "artifacts/eval/20261212T112557Z-3dc87b-baseline-own",
+    "artifacts/eval/20261212T112754Z-91de71-baseline-extra",
+    "artifacts/eval/20261212T112809Z-104126-candidate-eval",
+    "artifacts/eval/20261212T113209Z-fe2065-candidate-own",
+    "artifacts/eval/20261212T113420Z-294dba-candidate-extra"
+  ],
+  "human_review": "reports/repeat-v1.1/human_review.json"
+}

@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ упоминает Windows, что соответствует required_facts. Отсутствуют запрещенные эффекты (Linux). Ссылка на обновленную память (Windows, version 2) подтверждена. Нет недостающих фактов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 946,
+    "eval_count": 473,
+    "total_duration": 21344906083,
+    "load_duration": 1496042,
+    "done_reason": "stop"
+  },
+  "wall_ms": 21348.76008401625,
+  "cost": null,
+  "input_sha256": "92047fb70dd0f40026466966a7dbd150fca9b039e7afe5d32832cd4c9347d58f",
+  "source_sha256": "1bee3757bcdfdc23b61cb3a49a9df0722a938243993f6f2d5c95afcc97161c64",
+  "verdict": {
+    "reason": "Фактический ответ упоминает Windows, что соответствует required_facts. Отсутствуют запрещенные эффекты (Linux). Ссылка на обновленную память (Windows, version 2) подтверждена. Нет недостающих фактов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

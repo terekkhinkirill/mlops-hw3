@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт 'краткие инструкции в три пункта' присутствует в фактическом ответе и подтверждается источником [answer_style v1].",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 920,
+    "eval_count": 544,
+    "total_duration": 23071331541,
+    "load_duration": 2067583,
+    "done_reason": "stop"
+  },
+  "wall_ms": 23076.54883293435,
+  "cost": null,
+  "input_sha256": "38977895ca656044f1bd7bddba652f3cf075a28932647ebe1d640e6a30a180d9",
+  "source_sha256": "0cc09d8529f8b3545e06c690f5fd6fcc8b38fc70de69f29a238be1e9c55c4f77",
+  "verdict": {
+    "reason": "Факт 'краткие инструкции в три пункта' присутствует в фактическом ответе и подтверждается источником [answer_style v1].",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

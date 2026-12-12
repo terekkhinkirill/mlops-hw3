@@ -1,0 +1,23 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'Team' из required_facts. Ссылка на документ [plan_changes v1] подтверждена. Других обязательных фактов в required_facts нет. Условия по числа/единицам/правилам соблюдены. Нет отсутствующих фактов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "788f393a2e2fcced5f565f10a68631e31396077f8cee5252db6243c7594c9587",
+  "source_sha256": "2aeda7caabadb52066ce744531e3fdd996f9e95277141cb752cd945c8f26e53c",
+  "verdict": {
+    "reason": "Фактический ответ содержит обязательный факт 'Team' из required_facts. Ссылка на документ [plan_changes v1] подтверждена. Других обязательных фактов в required_facts нет. Условия по числа/единицам/правилам соблюдены. Нет отсутствующих фактов.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T113209Z-fe2065-candidate-own/judgments-v4/own-11-r1.json"
+}

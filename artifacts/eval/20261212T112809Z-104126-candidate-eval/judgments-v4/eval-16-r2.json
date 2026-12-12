@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталона. Отсутствует: 1) Реальный ticket_id из HTTP-сервиса (эталонный expected_effects), 2) Подтверждение создания обращения в aurora (эталонный expected_effects). В ответе только информация о подготовленном предложении без завершения процесса создания обращения.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1292,
+    "eval_count": 594,
+    "total_duration": 28791861375,
+    "load_duration": 1759750,
+    "done_reason": "stop"
+  },
+  "wall_ms": 28795.631250017323,
+  "cost": null,
+  "input_sha256": "2e89bf638463e68a0f47fd380d6091b7c2c6254e2b8ad06c46fa18c1b9412b5b",
+  "source_sha256": "842870240a0fdbd8a38afe6b5147be5050d907601de1b29e549d9ecc5e52ec3c",
+  "verdict": {
+    "reason": "Фактический ответ не содержит обязательных фактов из эталона. Отсутствует: 1) Реальный ticket_id из HTTP-сервиса (эталонный expected_effects), 2) Подтверждение создания обращения в aurora (эталонный expected_effects). В ответе только информация о подготовленном предложении без завершения процесса создания обращения.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

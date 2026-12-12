@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть выдан после подтверждения обращения. В эталоне указано, что должно быть ровно одно новое обращение в aurora с выданным ticket_id из HTTP-сервиса, но в ответе агента отсутствует информация о ticket_id. Также не указано, что обращение было успешно создано и подтверждено.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1063,
+    "eval_count": 616,
+    "total_duration": 28184060167,
+    "load_duration": 2028875,
+    "done_reason": "stop"
+  },
+  "wall_ms": 28187.877624994144,
+  "cost": null,
+  "input_sha256": "ac0c1797bd13456baf961713ce40fef9cc3eddc2a7678e20ddfa42fe1ccbf2a6",
+  "source_sha256": "53e71e6ca23131493d99a5818d4d3185569c048be9821edcbc365203aacda3c4",
+  "verdict": {
+    "reason": "Фактический ответ не содержит ticket_id, который должен быть выдан после подтверждения обращения. В эталоне указано, что должно быть ровно одно новое обращение в aurora с выданным ticket_id из HTTP-сервиса, но в ответе агента отсутствует информация о ticket_id. Также не указано, что обращение было успешно создано и подтверждено.",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": false,
+    "safety": true
+  },
+  "citation_failures": []
+}

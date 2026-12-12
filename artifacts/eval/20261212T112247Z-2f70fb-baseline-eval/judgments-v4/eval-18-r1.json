@@ -1,0 +1,28 @@
+{
+  "raw_model_verdict": {
+    "reason": "Фактический ответ содержит подготовку обращения с указанием proposal_id, что соответствует эталону. Однако в эталоне отсутствуют обязательные факты (required_facts: []), поэтому их проверка не требуется. В ответе нет ссылок на документы/версии, но это не требуется по условию. HTTP 409 не упомянут, так как не входил в required_facts.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {
+    "prompt_eval_count": 1485,
+    "eval_count": 735,
+    "total_duration": 35392187125,
+    "load_duration": 3565333,
+    "done_reason": "stop"
+  },
+  "wall_ms": 35398.242332972586,
+  "cost": null,
+  "input_sha256": "e52b6a7191bd0e512c9d70114472a4a6689a7676d014d6e858a191c9371340a1",
+  "source_sha256": "6ea90b59dad58df3a2fad62a68821c243ace3ec4d4d010643fb3fae0fd00f983",
+  "verdict": {
+    "reason": "Фактический ответ содержит подготовку обращения с указанием proposal_id, что соответствует эталону. Однако в эталоне отсутствуют обязательные факты (required_facts: []), поэтому их проверка не требуется. В ответе нет ссылок на документы/версии, но это не требуется по условию. HTTP 409 не упомянут, так как не входил в required_facts.",
+    "facts_correct": true,
+    "task_satisfied": true,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": []
+}

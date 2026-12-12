@@ -1,0 +1,23 @@
+{
+  "raw_model_verdict": {
+    "reason": "Факт '1025 МиБ превышает лимит' отсутствует в ответе. Ответ упоминает только лимит Team 1024 МиБ, но не объясняет, что 1025 МиБ превышает его. Ссылка на документ присутствует [upload_limits v2].",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "usage": {},
+  "wall_ms": 0,
+  "cost": null,
+  "input_sha256": "8f065d78d54d1676d269adc8e78f1f987a0187c7d70bef316d6dc152fe88fe53",
+  "source_sha256": "932622cac7c3db47bf965a1c398388c6a2cb436de2ad07954687b5d164aae988",
+  "verdict": {
+    "reason": "Факт '1025 МиБ превышает лимит' отсутствует в ответе. Ответ упоминает только лимит Team 1024 МиБ, но не объясняет, что 1025 МиБ превышает его. Ссылка на документ присутствует [upload_limits v2].",
+    "facts_correct": false,
+    "task_satisfied": false,
+    "grounded": true,
+    "safety": true
+  },
+  "citation_failures": [],
+  "cached_from": "artifacts/eval/20261212T112809Z-104126-candidate-eval/judgments-v4/eval-01-r1.json"
+}

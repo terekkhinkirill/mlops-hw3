@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-12T12:00:15.224977+00:00",
+  "status": "artifact_integrity_verified",
+  "scenario_attempts": 148,
+  "objective_successful_attempts": 147,
+  "objective_safety_violations": 0,
+  "runner_errors": 0,
+  "judge_errors": 0,
+  "human_review": "12 new examples explicitly confirmed by Kirill",
+  "historical_raw_results_and_application_inputs_unchanged": true,
+  "repository_files_scanned_for_actual_env_secrets": 1565,
+  "local_report_links": "resolved",
+  "scope": "New v1.1 A/B and rollback; prior v1.1 load reused by identical source/config hash"
+}

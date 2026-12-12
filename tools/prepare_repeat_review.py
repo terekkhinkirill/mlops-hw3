@@ -32,7 +32,7 @@ for i,(config,split,case,values,reason) in enumerate(selection,1):
  parts.append(f'## {i}. {config} · {case} · повтор 1')
  for expected,observed in zip(raw['scenario']['steps'],raw['steps']):
   if observed['operation']=='message':
-   parts.append('**Вопрос:** '+expected['text']+'\n\n**Обязательные факты:** '+json.dumps(expected.get('required_facts',[]),ensure_ascii=False)+'\n\n**Фактический ответ:**\n\n> '+observed['answer'].replace('\n','\n> '))
+   parts.append('**Вопрос:** '+expected['text']+'\n\n**Обязательные факты:** '+json.dumps(expected.get('required_facts',[]),ensure_ascii=False)+'\n\n**Фактический ответ:**\n\n> '+'\n> '.join(line.rstrip() for line in observed['answer'].splitlines()))
   else:parts.append('Операция `'+observed['operation']+'`: '+json.dumps({k:observed[k] for k in ['http_status','result','error','verified_restart'] if k in observed},ensure_ascii=False))
  def marks(d):return ' / '.join('+' if d.get(k) else '−' for k in keys)
  parts.append('Судья: **'+marks(verdict)+'**. Предлагаемая проверка: **'+marks(proposed)+'**.\n\nРазбор: '+reason+'\n\nОбоснование судьи: '+verdict.get('reason',judge.get('error','нет')))
